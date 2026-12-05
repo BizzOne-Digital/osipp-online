@@ -21,7 +21,7 @@ export default function About() {
             </h1>
             <div style={{ fontSize: 20, fontWeight: 700, marginBottom: 12 }}>Fast, Reliable &amp; Responsible Delivery</div>
             <p style={{ fontSize: 16, color: 'var(--gray)', lineHeight: 1.7, maxWidth: 480 }}>
-              O'SIPP Delivery brings your favourite beers, wines, spirits and convenience products right to your door in Mississauga, Oakville &amp; Milton. 19+ ID required at delivery.
+              OSIPP Delivery brings your favourite beers, wines, spirits and convenience products right to your door in Mississauga, Oakville &amp; Milton. 19+ ID required at delivery.
             </p>
           </div>
           <div className="about-stats">

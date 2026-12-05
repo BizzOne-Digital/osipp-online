@@ -28,7 +28,7 @@ export default function CustomerRegister() {
     <div className="section" style={{minHeight:'70vh',display:'flex',alignItems:'center',justifyContent:'center'}}>
       <div style={{width:'100%',maxWidth:420}}>
         <div style={{textAlign:'center',marginBottom:32}}>
-          <img src="/images/logo.png" alt="O'SIPP" style={{height:64,margin:'0 auto 12px',display:'block'}}/>
+          <img src="/images/logo.png" alt="OSIPP Delivery logo" style={{height:64,margin:'0 auto 12px',display:'block'}}/>
           <h2 style={{fontFamily:'var(--font-d)',fontSize:26,fontWeight:800}}>Create Account</h2>
           <p style={{color:'var(--gray)',fontSize:14}}>Sign up for faster checkout & order tracking</p>
         </div>

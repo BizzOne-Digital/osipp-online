@@ -38,7 +38,7 @@ export default function AdminSidebar({ open, onClose }) {
       <div className="adm-sidebar-brand" style={{ justifyContent: 'center' }}>
         <img
           src="/images/logo.png"
-          alt="O'SIPP Delivery"
+          alt="OSIPP Delivery logo"
           style={{ height: 52, width: 'auto', objectFit: 'contain' }}
         />
       </div>

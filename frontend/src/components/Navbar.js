@@ -39,8 +39,8 @@ export default function Navbar({ onCartOpen }) {
     <nav className="nav">
       <div className="container nav-inner">
         <Link to="/" className="nav-logo">
-          <img src="/images/logo.png" alt="O'SIPP" style={{height:46,width:'auto',objectFit:'contain'}}/>
-          <span className="nav-logo-text">O'SIPP <span>Delivery</span></span>
+          <img src="/images/logo.png" alt="OSIPP Delivery logo" style={{height:46,width:'auto',objectFit:'contain'}}/>
+          <span className="nav-logo-text">OSIPP <span>Delivery</span></span>
         </Link>
         <div className="nav-links">{links.map(l=><Link key={l.to} to={l.to} className={`nav-link${pathname===l.to?' active':''}`}>{l.label}</Link>)}</div>
         <div className="nav-actions">

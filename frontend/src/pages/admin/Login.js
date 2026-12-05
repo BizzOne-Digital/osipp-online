@@ -30,11 +30,11 @@ export default function Login() {
         <div className="adm-login-brand">
           <img
             src="/images/logo.png"
-            alt="O'SIPP Delivery"
+            alt="OSIPP Delivery logo"
             style={{ height: 72, width: 'auto', objectFit: 'contain', margin: '0 auto 14px', display: 'block' }}
           />
           <div className="adm-login-title">Admin Panel</div>
-          <div className="adm-login-sub">O'SIPP Delivery Management</div>
+          <div className="adm-login-sub">OSIPP Delivery Management</div>
         </div>
 
         {error && <div className="adm-login-error">{error}</div>}

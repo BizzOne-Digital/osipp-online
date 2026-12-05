@@ -59,6 +59,9 @@ app.use('/api/coupons', require(path.join(__dirname, '..', 'backend', 'routes', 
 app.use('/api/banners', require(path.join(__dirname, '..', 'backend', 'routes', 'banners')));
 app.use('/api/services', require(path.join(__dirname, '..', 'backend', 'routes', 'services')));
 app.use('/api/blogs', require(path.join(__dirname, '..', 'backend', 'routes', 'blogs')));
+const sitemapRouter = require(path.join(__dirname, '..', 'backend', 'routes', 'sitemap'));
+app.use('/api/sitemap.xml', sitemapRouter);
+app.use('/sitemap.xml', sitemapRouter);
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok', time: new Date() }));
 

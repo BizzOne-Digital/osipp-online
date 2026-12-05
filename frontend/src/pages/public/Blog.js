@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
+import { useSeo } from '../../components/Seo';
 
 const API = process.env.REACT_APP_API_URL || '/api';
 
 export default function Blog() {
+  useSeo({ title: 'Drinks, Party & Gifting Guides | OSIPP Delivery Blog', description: 'Beer, whisky and wine guides, party checklists and gifting ideas from OSIPP, a local delivery service in Mississauga, Oakville and Milton.', path: '/blog' });
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    document.title = "Blog | O'SIPP Delivery";
     axios.get(`${API}/blogs`).then(r => setPosts(r.data?.data || [])).catch(() => setPosts([])).finally(() => setLoading(false));
   }, []);
 
@@ -17,7 +18,7 @@ export default function Blog() {
     <div className="section">
       <div className="container" style={{ maxWidth: 1000 }}>
         <div className="section-header" style={{ textAlign: 'left', marginBottom: 24 }}>
-          <div className="section-title">Blog</div>
+          <h1 className="section-title">OSIPP Guides and Tips</h1>
         </div>
         {loading ? <div style={{ textAlign: 'center', padding: 60 }}><div className="spinner" /></div> : posts.length === 0 ? (
           <div style={{ textAlign: 'center', padding: 60, color: 'var(--gray)' }}>No posts yet. Check back soon.</div>

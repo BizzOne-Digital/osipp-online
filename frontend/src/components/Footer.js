@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { InstagramIcon, WhatsAppIcon, PhoneIcon } from './Icons';
+import { footerSeoLinks } from '../data/seoPages';
 
 export default function Footer() {
   return (
@@ -7,12 +8,12 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <img src="/images/logo.png" alt="O'SIPP Delivery" style={{ height: 56, width: 'auto', objectFit: 'contain', marginBottom: 14 }} />
+            <img src="/images/logo.png" alt="OSIPP Delivery logo" style={{ height: 56, width: 'auto', objectFit: 'contain', marginBottom: 14 }} />
             <div className="footer-desc">Alcohol delivery service in Mississauga, Oakville &amp; Milton. Delivery starts at $4.99 — processing and handling charges apply at checkout. Delivery in about 1 hour. 19+ ID required.</div>
             <div className="footer-socials">
               <button className="social-btn" onClick={() => window.open('https://www.instagram.com/osipp_delivery', '_blank')}><InstagramIcon /></button>
               <button className="social-btn" onClick={() => window.open('https://wa.me/19054622160', '_blank')}><WhatsAppIcon /></button>
-              <button className="social-btn"><PhoneIcon /></button>
+              <a href="tel:+19054622160" className="social-btn" aria-label="Call OSIPP Delivery"><PhoneIcon /></a>
             </div>
           </div>
           <div>
@@ -31,7 +32,7 @@ export default function Footer() {
           </div>
           <div>
             <div className="footer-col-title">Contact</div>
-            <div className="footer-link">905-462-2160</div>
+            <a href="tel:+19054622160" className="footer-link">905-462-2160</a>
             <div className="footer-link">info741@osipp.ca</div>
             <div className="footer-link">Mississauga, Oakville &amp; Milton, ON</div>
             <button className="btn-wa" style={{ fontSize: 12, padding: '8px 14px', marginTop: 16 }}
@@ -40,8 +41,11 @@ export default function Footer() {
             </button>
           </div>
         </div>
+        <nav className="footer-seo" aria-label="Delivery services">
+          {footerSeoLinks.map(l => <Link key={l.to} to={l.to}>{l.label}</Link>)}
+        </nav>
         <div className="footer-bottom">
-          <div className="footer-copy">&copy; 2026 O'SIPP Delivery. 19+ Only. Drink Responsibly.</div>
+          <div className="footer-copy">&copy; 2026 OSIPP Delivery. 19+ Only. Drink Responsibly.</div>
           <div className="footer-legal">
             <span>Privacy Policy</span>
             <span>Terms of Service</span>

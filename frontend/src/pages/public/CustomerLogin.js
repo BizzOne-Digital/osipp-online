@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate, Navigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useSeo } from '../../components/Seo';
 
 export default function CustomerLogin() {
+  useSeo({ title: 'OSIPP Delivery', noindex: true });
   const { login, isAuth } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');

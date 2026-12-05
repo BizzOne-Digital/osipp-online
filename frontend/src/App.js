@@ -28,6 +28,11 @@ import CustomerLogin from './pages/public/CustomerLogin';
 import CustomerRegister from './pages/public/CustomerRegister';
 import Account from './pages/public/Account';
 import Wishlist from './pages/public/Wishlist';
+import LandingPage from './pages/public/LandingPage';
+import NotFound from './pages/public/NotFound';
+import MobileActionBar from './components/MobileActionBar';
+import seoPages from './data/seoPages';
+import Seo from './components/Seo';
 
 import AdminLogin from './pages/admin/Login';
 import AdminDashboard from './pages/admin/Dashboard';
@@ -106,12 +111,18 @@ export default function App() {
             <Route path="/register" element={<CustomerRegister />} />
             <Route path="/account" element={<Account />} />
             <Route path="/wishlist" element={<Wishlist />} />
+            {Object.entries(seoPages).map(([slug, page]) => (
+              <Route key={slug} path={`/${slug}`} element={<LandingPage page={page} />} />
+            ))}
+            <Route path="*" element={<NotFound />} />
           </Routes>
           <Footer />
+          <MobileActionBar />
           {cartOpen && <CartDrawer onClose={closeCart} />}
           {toast && <Toast msg={toast} />}
         </>
       )}
+      {isAdmin && <Seo title="OSIPP Admin" noindex />}
       {isAdmin && (
         <Routes>
           <Route path="/admin/login" element={<AdminLogin />} />

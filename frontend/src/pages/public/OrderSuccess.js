@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import axios from 'axios';
 import { useCart } from '../../context/CartContext';
+import { useSeo, trackEvent } from '../../components/Seo';
 
 const API = process.env.REACT_APP_API_URL || '/api';
 
 export default function OrderSuccess() {
+  useSeo({ title: 'OSIPP Delivery', noindex: true });
   const [params] = useSearchParams();
   const orderId = params.get('orderId') || '';
   const requestId = params.get('requestId') || '';
@@ -15,6 +17,15 @@ export default function OrderSuccess() {
   const { clearCart } = useCart();
 
   useEffect(() => { if (orderId) clearCart(); }, [orderId, clearCart]);
+
+  // GA4 purchase — once per order (guarded so refreshes don't double count).
+  useEffect(() => {
+    if (!orderId || !record || record.paymentStatus !== 'paid') return;
+    const key = `ga_purchase_${orderId}`;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+    trackEvent('purchase', { transaction_id: orderId, value: Number(record.total) || 0, currency: 'CAD' });
+  }, [orderId, record]);
 
   useEffect(() => {
     if (!id) { setLoading(false); return; }

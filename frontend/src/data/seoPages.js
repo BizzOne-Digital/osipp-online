@@ -1,0 +1,289 @@
+// SEO landing pages (city, category, FAQ, delivery areas). Rendered by pages/public/LandingPage.js.
+// Facts used here match what is already live on the site: delivery from $4.99 (+ processing and
+// handling at checkout), about 1 hour, 19+ ID, 905-462-2160, Mississauga / Oakville / Milton.
+// Neighbourhood lists are working lists — the SEO team must confirm them with the client.
+
+const ID_LINE = '19+ valid government photo ID required at delivery.';
+
+const CITY_LINKS = [
+  { to: '/alcohol-delivery-mississauga', label: 'Alcohol delivery Mississauga' },
+  { to: '/alcohol-delivery-oakville', label: 'Alcohol delivery Oakville' },
+  { to: '/alcohol-delivery-milton', label: 'Alcohol delivery Milton' },
+];
+const CATEGORY_LINKS = [
+  { to: '/beer-delivery', label: 'Beer delivery' },
+  { to: '/wine-delivery', label: 'Wine delivery' },
+  { to: '/liquor-delivery', label: 'Liquor and spirits delivery' },
+];
+
+const howItWorks = {
+  h2: 'How it works',
+  list: [
+    'Choose your beer, wine, spirits or convenience items online, or call, text or WhatsApp us your order.',
+    'Pay online at checkout, or arrange cash, card or Interac with our team.',
+    'Your driver arrives in about 1 hour. Show valid 19+ government photo ID at the door and you are done.',
+  ],
+};
+
+const commonFaqs = (city) => [
+  { q: `How fast is alcohol delivery in ${city}?`, a: `Most orders in ${city} arrive in about 1 hour, depending on your address, traffic and the time of day.` },
+  { q: 'How much is the delivery fee?', a: 'Delivery starts at $4.99. Processing and handling charges are shown at checkout before you pay.' },
+  { q: 'Do I need ID for alcohol delivery?', a: 'Yes. The person receiving the order must be 19 or older and show valid government photo ID. Orders are not left at the door.' },
+  { q: 'What are your delivery hours?', a: 'Our current delivery hours are listed on the Contact page. You can also call or text 905-462-2160 to check before you order.' },
+  { q: 'Can I order beer, wine and groceries in one order?', a: 'Yes. You can combine beer, wine, spirits and convenience items in a single order. Senior grocery and pharmacy pickups are booked through our Grocery page.' },
+];
+
+const deliverCards = [
+  { to: '/beer-delivery', label: 'Beer', text: 'Cases, tall cans, imports and craft beer.' },
+  { to: '/wine-delivery', label: 'Wine', text: 'Red, white, rosé and sparkling wine.' },
+  { to: '/liquor-delivery', label: 'Liquor', text: 'Whisky, vodka, rum, tequila and gin.' },
+  { to: '/products?cat=Convenience', label: 'Convenience', text: 'Snacks, mixers, ice and everyday items.' },
+  { to: '/grocery', label: 'Senior grocery', text: 'Grocery and pharmacy pickup for seniors.' },
+];
+
+function cityPage({ slug, city, intro, neighbourhoods, local, faqs, popular }) {
+  const others = CITY_LINKS.filter(l => l.to !== `/${slug}`);
+  return {
+    path: `/${slug}`,
+    title: `Alcohol Delivery ${city} | Beer, Wine & Liquor | OSIPP`,
+    description: city === 'Mississauga'
+      ? 'Order beer, wine and liquor in Mississauga and get it delivered in about 1 hour. Delivery from $4.99, 19+ ID at the door. Call, WhatsApp or order online.'
+      : city === 'Oakville'
+        ? 'Beer, wine and spirits delivered to your door in Oakville in about 1 hour. Delivery from $4.99, 19+ ID required. Order online or message us on WhatsApp.'
+        : 'Fast beer, wine and liquor delivery in Milton, ON. About 1 hour, from $4.99, 19+ ID at delivery. Order online, call or WhatsApp OSIPP Delivery today.',
+    h1: `Alcohol Delivery in ${city}`,
+    breadcrumb: `Alcohol Delivery ${city}`,
+    service: { name: `Alcohol Delivery in ${city}`, serviceType: 'Alcohol delivery', areaServed: city },
+    intro,
+    sections: [
+      { h2: `What we deliver in ${city}`, cards: deliverCards },
+      howItWorks,
+      { h2: `Neighbourhoods we serve in ${city}`, p: [`We deliver across ${city}, including:`], list: neighbourhoods,
+        links: [{ to: '/delivery-areas', label: 'See all OSIPP delivery areas' }] },
+      { h2: `Delivery hours and fees in ${city}`, table: {
+        head: ['Item', 'Details'],
+        rows: [
+          ['Delivery fee', 'From $4.99 (processing and handling shown at checkout)'],
+          ['Typical delivery time', 'About 1 hour for most orders'],
+          ['ID check', '19+ government photo ID at the door'],
+          ['Hours', 'See our Contact page or call 905-462-2160'],
+        ] } },
+      { h2: 'Why order with OSIPP', p: local },
+      { h2: `Popular orders in ${city}`, p: [popular], links: [
+        { to: '/products?cat=Beer', label: 'Shop beer' },
+        { to: '/products?cat=Wine', label: 'Shop wine' },
+        { to: '/products?cat=Whisky', label: 'Shop whisky and spirits' },
+        { to: '/products?sale=true', label: 'See current deals' },
+      ] },
+    ],
+    faqs: faqs || commonFaqs(city),
+    faqTitle: `FAQs about alcohol delivery in ${city}`,
+    related: [...others, ...CATEGORY_LINKS, { to: '/grocery', label: 'Grocery delivery for seniors' }, { to: '/delivery-areas', label: 'Delivery areas' }, { to: '/faq', label: 'Alcohol delivery FAQ' }],
+  };
+}
+
+function categoryPage({ slug, title, description, h1, breadcrumb, serviceType, intro, sections, faqs, shopLink, guide }) {
+  return {
+    path: `/${slug}`, title, description, h1, breadcrumb,
+    service: { name: h1, serviceType, areaServed: ['Mississauga', 'Oakville', 'Milton'] },
+    intro,
+    sections: [
+      ...sections,
+      howItWorks,
+      { h2: 'Where we deliver', p: ['We deliver across Mississauga, Oakville and Milton. Most orders arrive in about 1 hour, with delivery from $4.99.'], links: CITY_LINKS },
+    ],
+    faqs,
+    faqTitle: 'Frequently asked questions',
+    shopLink,
+    related: [...CITY_LINKS, shopLink, guide, ...CATEGORY_LINKS.filter(l => l.to !== `/${slug}`)].filter(Boolean),
+  };
+}
+
+const seoPages = {
+  'alcohol-delivery-mississauga': cityPage({
+    slug: 'alcohol-delivery-mississauga',
+    city: 'Mississauga',
+    intro: 'OSIPP Delivery brings beer, wine, spirits and convenience items to homes, condos and offices across Mississauga. Order online, call or WhatsApp us, and most orders arrive in about 1 hour. Delivery starts at $4.99, with processing and handling shown at checkout. We are a local Mississauga team, so you always reach a real person when you call or message. Whether it is a game night in Meadowvale, a dinner in Port Credit or a last-minute top-up near Square One, we bring it to your door. ' + ID_LINE,
+    neighbourhoods: ['Port Credit', 'Streetsville', 'Meadowvale', 'Erin Mills', 'Square One / City Centre', 'Malton', 'Cooksville', 'Churchill Meadows'],
+    local: [
+      'We started in Mississauga, so this is our busiest delivery area. Our drivers know the condo buildings around City Centre, the residential streets in Erin Mills and Churchill Meadows, and the quickest routes to Port Credit and Streetsville.',
+      'You can order from three store types in one order: beer, wine and spirits, plus convenience items like mixers, snacks and ice. Every order is checked at the door for 19+ ID, and we never leave alcohol unattended.',
+    ],
+    popular: 'Mississauga customers most often order 24-packs of lager for game nights, red and white wine for dinners, Canadian whisky and vodka for parties, and mixers and ice to go with them.',
+  }),
+  'alcohol-delivery-oakville': cityPage({
+    slug: 'alcohol-delivery-oakville',
+    city: 'Oakville',
+    intro: 'Need beer, wine or spirits in Oakville without the trip to the store? OSIPP Delivery brings your order to your door in about 1 hour across Oakville, from Bronte Harbour to Joshua Creek. Delivery starts at $4.99, with processing and handling shown at checkout. Order online in a few taps, or call, text or WhatsApp our local team if you want help choosing a wine for dinner or a bottle for a gift. ' + ID_LINE,
+    neighbourhoods: ['Bronte', 'Glen Abbey', 'Downtown Oakville', 'Joshua Creek', 'River Oaks', 'West Oak Trails', 'Uptown Core'],
+    local: [
+      'Oakville orders lean towards wine and premium spirits, so we keep a good range of reds, whites, sparkling wine and aged whisky. If you are hosting near the lake or sending a bottle to a friend in Glen Abbey, we can help you choose.',
+      'Our drivers cover Oakville from the QEW corridor to the north end, and you can reach us by phone or WhatsApp at any point to check on your order. Every delivery includes a 19+ ID check at the door.',
+    ],
+    popular: 'In Oakville, popular orders include sparkling wine for celebrations, mixed cases of red and white wine, single malt and Canadian whisky, craft beer and premium tequila for weekend gatherings.',
+  }),
+  'alcohol-delivery-milton': cityPage({
+    slug: 'alcohol-delivery-milton',
+    city: 'Milton',
+    intro: 'OSIPP Delivery serves Milton with fast beer, wine and liquor delivery to your door. Milton is growing fast, and many neighbourhoods are a long drive from the nearest store, so we make it simple: order online or by phone, and most orders arrive in about 1 hour. Delivery starts at $4.99, with processing and handling shown at checkout. Talk to a real local team by phone or WhatsApp whenever you need help. ' + ID_LINE,
+    neighbourhoods: ['Old Milton', 'Timberlea', 'Hawthorne Village', 'Willmott', 'Ford', 'Dempsey', 'Beaty'],
+    local: [
+      'Many Milton families live in newer subdivisions like Willmott, Ford and Hawthorne Village. A delivery saves the drive and the wait at the checkout, especially on busy weekends and for backyard barbecues.',
+      'We bring beer, wine, spirits and convenience items together in one order, and our drivers check 19+ ID at every door. If you have a question before ordering, call or WhatsApp us and a local team member will answer.',
+    ],
+    popular: 'Milton orders are often family and backyard favourites: 24-packs and 30-packs of beer, coolers and seltzers, boxed and bottled wine, plus rum and vodka with mixers and ice.',
+  }),
+
+  'beer-delivery': categoryPage({
+    slug: 'beer-delivery',
+    title: 'Beer Delivery Mississauga, Oakville & Milton | OSIPP',
+    description: 'Cold beer delivered fast: cases, tall cans and craft beer to Mississauga, Oakville and Milton. From $4.99 delivery, 19+ ID required. Order online now.',
+    h1: 'Beer Delivery in Mississauga, Oakville and Milton',
+    breadcrumb: 'Beer Delivery',
+    serviceType: 'Beer delivery',
+    intro: 'Get beer delivered to your door in Mississauga, Oakville and Milton in about 1 hour. From 6-packs and tall cans to 24 and 30-packs, imports and Ontario craft beer, OSIPP Delivery brings your favourites straight to you. Delivery starts at $4.99. ' + ID_LINE,
+    sections: [
+      { h2: 'Beer we deliver', list: [
+        'Canadian lagers and domestic favourites in 6, 12, 24 and 30-packs',
+        'Imported beer from Mexico, Europe and beyond',
+        'Ontario craft beer, IPAs, pale ales and stouts',
+        'Tall cans, singles and party-size cases',
+        'Light beer, non-alcoholic beer, ciders and seltzers',
+      ] },
+      { h2: 'Beer for every occasion', p: [
+        'Planning a game night, barbecue or birthday? Order a mix of lagers and craft beer in one delivery, add ice, mixers and snacks from our convenience range, and skip the store line.',
+        'Not sure what to pick? Read our beer guide for styles and food pairings, or message us on WhatsApp and our team will suggest something.',
+      ] },
+    ],
+    faqs: [
+      { q: 'How fast is beer delivery?', a: 'Most beer orders arrive in about 1 hour in Mississauga, Oakville and Milton, depending on your address and the time of day.' },
+      { q: 'Can I order a 24-pack or 30-pack?', a: 'Yes. Case sizes depend on what is in stock; you can see current options on our Shop page.' },
+      { q: 'Do you deliver craft beer?', a: 'Yes. We carry a range of Ontario craft beer and imports alongside domestic favourites.' },
+      { q: 'Do I need ID for beer delivery?', a: 'Yes. The person receiving the order must be 19 or older and show valid government photo ID.' },
+      { q: 'How much is beer delivery?', a: 'Delivery starts at $4.99. Processing and handling charges are shown at checkout.' },
+    ],
+    shopLink: { to: '/products?cat=Beer', label: 'Shop all beer' },
+    guide: { to: '/learn/beer', label: 'Beer guide: styles and pairings' },
+  }),
+  'wine-delivery': categoryPage({
+    slug: 'wine-delivery',
+    title: 'Wine Delivery Mississauga & Oakville | OSIPP Delivery',
+    description: 'Red, white, rosé and sparkling wine delivered in about 1 hour across Mississauga, Oakville and Milton. Perfect for dinners and gifts. 19+ ID required.',
+    h1: 'Wine Delivery in Mississauga, Oakville and Milton',
+    breadcrumb: 'Wine Delivery',
+    serviceType: 'Wine delivery',
+    intro: 'Order red, white, rosé and sparkling wine for delivery in Mississauga, Oakville and Milton. Whether you need a bottle for dinner tonight, a few for a party or a gift for a host, OSIPP Delivery brings it to your door in about 1 hour. Delivery starts at $4.99. ' + ID_LINE,
+    sections: [
+      { h2: 'Wine we deliver', list: [
+        'Red wine: Cabernet Sauvignon, Merlot, Malbec, Pinot Noir and blends',
+        'White wine: Chardonnay, Sauvignon Blanc, Pinot Grigio and Riesling',
+        'Rosé and sparkling wine, including Prosecco and Champagne',
+        'Ontario VQA wines and international favourites',
+      ] },
+      { h2: 'Wine for dinners and gifts', p: [
+        'Hosting dinner? Pair a bold red with steak or a crisp white with fish or chicken. Celebrating? Sparkling wine is always a safe choice.',
+        'For a gift, add a bottle to a flower or gift basket through our Gifts page, and we will deliver it together.',
+      ], links: [{ to: '/gifts', label: 'Gift and flower delivery' }] },
+    ],
+    faqs: [
+      { q: 'How fast is wine delivery?', a: 'Most wine orders arrive in about 1 hour across Mississauga, Oakville and Milton.' },
+      { q: 'Do you deliver sparkling wine and Champagne?', a: 'Yes. Prosecco, sparkling wine and Champagne are available, depending on current stock.' },
+      { q: 'Can I send wine as a gift?', a: 'Yes. The person receiving the wine must be 19 or older and show valid photo ID. You can also add wine to a gift order through our Gifts page.' },
+      { q: 'Do I need ID for wine delivery?', a: 'Yes. Valid 19+ government photo ID is required at delivery.' },
+      { q: 'How much is wine delivery?', a: 'Delivery starts at $4.99. Processing and handling charges are shown at checkout.' },
+    ],
+    shopLink: { to: '/products?cat=Wine', label: 'Shop all wine' },
+    guide: { to: '/learn/alcohol-comparison', label: 'Beer, wine and spirits compared' },
+  }),
+  'liquor-delivery': categoryPage({
+    slug: 'liquor-delivery',
+    title: 'Liquor Delivery Mississauga | Whisky, Vodka, Rum | OSIPP',
+    description: 'Whisky, vodka, rum, tequila and gin delivered to your door in Mississauga, Oakville and Milton. About 1 hour, from $4.99, 19+ ID at delivery.',
+    h1: 'Liquor and Spirits Delivery',
+    breadcrumb: 'Liquor Delivery',
+    serviceType: 'Liquor delivery',
+    intro: 'OSIPP Delivery brings whisky, vodka, rum, tequila, gin and liqueurs to your door in Mississauga, Oakville and Milton. Most orders arrive in about 1 hour, and delivery starts at $4.99. Add mixers, ice and snacks to the same order. ' + ID_LINE,
+    sections: [
+      { h2: 'Spirits we deliver', list: [
+        'Whisky: Canadian whisky, Scotch, bourbon and Irish whiskey',
+        'Vodka: classic and flavoured',
+        'Rum: white, golden, dark and spiced',
+        'Tequila and mezcal: blanco, reposado and añejo',
+        'Gin, cognac, brandy and liqueurs',
+      ] },
+      { h2: 'Mixers and cocktail supplies', p: [
+        'Planning cocktails? Add tonic, soda, juice, ice and snacks from our convenience range to the same delivery. Our cocktails guide has easy recipes for parties and quiet nights in.',
+      ], links: [{ to: '/learn/cocktails', label: 'Easy cocktail recipes' }, { to: '/learn/vodka', label: 'Vodka guide' }, { to: '/learn/tequila', label: 'Tequila guide' }] },
+    ],
+    faqs: [
+      { q: 'How fast is liquor delivery?', a: 'Most liquor orders arrive in about 1 hour across Mississauga, Oakville and Milton.' },
+      { q: 'What spirits can I order?', a: 'Whisky, vodka, rum, tequila, gin, cognac and liqueurs, depending on current stock. See our Shop page for what is available now.' },
+      { q: 'Can I add mixers and ice?', a: 'Yes. Convenience items like mixers, ice and snacks can be added to the same order.' },
+      { q: 'Do I need ID for liquor delivery?', a: 'Yes. The person receiving the order must be 19 or older and show valid government photo ID.' },
+      { q: 'How much is liquor delivery?', a: 'Delivery starts at $4.99. Processing and handling charges are shown at checkout.' },
+    ],
+    shopLink: { to: '/products?cat=Whisky', label: 'Shop whisky and spirits' },
+    guide: { to: '/learn/canadian-whisky', label: 'Canadian whisky guide' },
+  }),
+
+  faq: {
+    path: '/faq',
+    title: 'Alcohol Delivery FAQ: ID, Hours & Fees | OSIPP',
+    description: 'Answers about alcohol delivery in Ontario with OSIPP: ID rules, delivery hours, fees, areas, payment and what happens if no one 19+ is home.',
+    h1: 'Alcohol Delivery Questions and Answers',
+    breadcrumb: 'FAQ',
+    intro: 'Everything you need to know before you order beer, wine, spirits or groceries from OSIPP Delivery in Mississauga, Oakville and Milton. Cannot find your answer? Call or text 905-462-2160, or message us on WhatsApp.',
+    sections: [],
+    faqTitle: 'Common questions',
+    faqs: [
+      { q: 'Do I need ID for alcohol delivery in Ontario?', a: 'Yes. The person receiving an alcohol order must be 19 or older and show valid government photo ID, such as a driver\'s licence, passport or Ontario Photo Card.' },
+      { q: 'What happens if no one 19+ is home?', a: 'We cannot leave alcohol at the door or with anyone under 19 or who appears intoxicated. If no one can show valid ID, the order is returned. Call us to rebook.' },
+      { q: 'How fast is delivery?', a: 'Most orders arrive in about 1 hour, depending on your address, traffic and the time of day.' },
+      { q: 'How much is the delivery fee?', a: 'Delivery starts at $4.99. Processing and handling charges are shown at checkout before you pay. Gift deliveries have their own fee, shown on the Gifts page.' },
+      { q: 'What are your delivery hours?', a: 'Our current delivery hours are listed on the Contact page. You can also call or text 905-462-2160.' },
+      { q: 'Which areas do you deliver to?', a: 'We deliver across Mississauga, Oakville and Milton. See the Delivery Areas page for neighbourhoods.' },
+      { q: 'How can I pay?', a: 'You can pay online at checkout. Ask our team by phone or WhatsApp about other payment options for your order.' },
+      { q: 'Can I order beer, wine and groceries in one order?', a: 'Yes. Beer, wine, spirits and convenience items can go in one order. Senior grocery and pharmacy pickups are booked through our Grocery page.' },
+    ],
+    related: [...CITY_LINKS, ...CATEGORY_LINKS, { to: '/delivery-areas', label: 'Delivery areas' }, { to: '/contact', label: 'Contact OSIPP Delivery' }],
+  },
+
+  'delivery-areas': {
+    path: '/delivery-areas',
+    title: 'Delivery Areas: Mississauga, Oakville & Milton | OSIPP',
+    description: 'See every neighbourhood OSIPP delivers to in Mississauga, Oakville and Milton, with delivery fees and typical delivery times. Check your address.',
+    h1: 'Our Delivery Areas',
+    breadcrumb: 'Delivery Areas',
+    intro: 'OSIPP Delivery brings beer, wine, spirits, convenience items, groceries and gifts to Mississauga, Oakville and Milton. Most orders arrive in about 1 hour, and delivery starts at $4.99. Not sure if we reach your street? Call or text 905-462-2160 or message us on WhatsApp.',
+    sections: [
+      { h2: 'Mississauga', p: ['Port Credit, Streetsville, Meadowvale, Erin Mills, Square One / City Centre, Malton, Cooksville and Churchill Meadows.'], links: [{ to: '/alcohol-delivery-mississauga', label: 'Alcohol delivery Mississauga' }] },
+      { h2: 'Oakville', p: ['Bronte, Glen Abbey, Downtown Oakville, Joshua Creek, River Oaks, West Oak Trails and Uptown Core.'], links: [{ to: '/alcohol-delivery-oakville', label: 'Alcohol delivery Oakville' }] },
+      { h2: 'Milton', p: ['Old Milton, Timberlea, Hawthorne Village, Willmott, Ford, Dempsey and Beaty.'], links: [{ to: '/alcohol-delivery-milton', label: 'Alcohol delivery Milton' }] },
+      { h2: 'Delivery fees and times', table: {
+        head: ['City', 'Delivery fee', 'Typical time'],
+        rows: [
+          ['Mississauga', 'From $4.99', 'About 1 hour'],
+          ['Oakville', 'From $4.99', 'About 1 hour'],
+          ['Milton', 'From $4.99', 'About 1 hour'],
+        ] }, p: ['Processing and handling charges are shown at checkout. ' + ID_LINE] },
+    ],
+    faqs: [
+      { q: 'Do you deliver outside Mississauga, Oakville and Milton?', a: 'Our regular service area is Mississauga, Oakville and Milton. Call or WhatsApp us to ask about nearby addresses.' },
+      { q: 'Is the delivery fee the same in every city?', a: 'Delivery starts at $4.99 in all three cities. Processing and handling charges are shown at checkout.' },
+      { q: 'How long does delivery take?', a: 'Most orders arrive in about 1 hour, depending on your address and the time of day.' },
+      { q: 'Do you deliver groceries for seniors in all three cities?', a: 'Yes. Senior grocery and pharmacy pickup is available in Mississauga, Oakville and Milton through our Grocery page.' },
+    ],
+    faqTitle: 'Delivery area questions',
+    related: [...CITY_LINKS, ...CATEGORY_LINKS, { to: '/grocery', label: 'Grocery delivery for seniors' }, { to: '/faq', label: 'Alcohol delivery FAQ' }],
+  },
+};
+
+export const footerSeoLinks = [
+  ...CITY_LINKS, ...CATEGORY_LINKS,
+  { to: '/grocery', label: 'Grocery delivery for seniors' },
+  { to: '/gifts', label: 'Gift delivery' },
+  { to: '/faq', label: 'FAQ' },
+  { to: '/delivery-areas', label: 'Delivery areas' },
+];
+
+export default seoPages;

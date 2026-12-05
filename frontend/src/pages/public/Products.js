@@ -3,6 +3,7 @@ import { useSearchParams, useLocation, useNavigationType, Link } from 'react-rou
 import axios from 'axios';
 import ProductCard from '../../components/ProductCard';
 import { SearchIcon, CloseIcon } from '../../components/Icons';
+import { useSeo } from '../../components/Seo';
 
 const API = process.env.REACT_APP_API_URL || '/api';
 
@@ -31,6 +32,7 @@ const TOP_GROUPS = [
 const groupOf = (key) => TOP_GROUPS.find(g => g.key === key) || TOP_GROUPS[0];
 
 export default function Products() {
+  useSeo({ title: 'Order Beer, Wine & Spirits Online | OSIPP Delivery', description: 'Shop beer, wine, whisky, vodka, tequila, rum, gin and convenience items for delivery in Mississauga, Oakville and Milton. 19+ ID required.', path: '/products' });
   const [params, setParams] = useSearchParams();
   const location = useLocation();
   const navType = useNavigationType();
@@ -154,7 +156,7 @@ export default function Products() {
     <div className="section">
       <div className="container">
         <div className="section-header">
-          <div className="section-title">All Products</div>
+          <h1 className="section-title">Shop Beer, Wine and Spirits</h1>
           <div className="section-sub">{loading ? 'Loading products...' : `${total} products available`}</div>
         </div>
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
+import { useSeo, graph, breadcrumbLd, SITE_URL } from '../../components/Seo';
 
 const API = process.env.REACT_APP_API_URL || '/api';
 
@@ -52,18 +53,16 @@ export default function BlogPost() {
     axios.get(`${API}/blogs/${slug}`).then(r => { setPost(r.data.data); setStatus('ok'); }).catch(() => setStatus('missing'));
   }, [slug]);
 
-  useEffect(() => {
-    if (!post) return;
-    const prevTitle = document.title;
-    document.title = `${post.title} | O'SIPP Delivery`;
-    const meta = document.querySelector('meta[name="description"]');
-    const prevDescription = meta ? meta.content : null;
-    if (meta) meta.setAttribute('content', post.metaDescription || post.excerpt || post.title);
-    return () => {
-      document.title = prevTitle;
-      if (meta && prevDescription != null) meta.setAttribute('content', prevDescription);
-    };
-  }, [post]);
+  useSeo(post ? {
+    title: `${post.title} | OSIPP Delivery Blog`,
+    description: post.metaDescription || post.excerpt || post.title,
+    path: `/blog/${slug}`,
+    jsonLd: graph(
+      { '@type': 'BlogPosting', headline: post.title, datePublished: post.publishedAt || post.createdAt, dateModified: post.updatedAt || post.publishedAt || post.createdAt,
+        author: { '@type': 'Organization', name: 'OSIPP Delivery' }, publisher: { '@id': `${SITE_URL}/#business` }, mainEntityOfPage: `${SITE_URL}/blog/${slug}` },
+      breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: post.title, path: `/blog/${slug}` }]),
+    ),
+  } : status === 'missing' ? { title: 'Post Not Found | OSIPP Delivery', noindex: true } : {});
 
   if (status === 'loading') return <div className="section"><div style={{ textAlign: 'center', padding: 80 }}><div className="spinner" /></div></div>;
   if (status === 'missing') return (

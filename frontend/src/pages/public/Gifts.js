@@ -2,11 +2,14 @@ import { useState } from 'react';
 import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 import { ArrowIcon } from '../../components/Icons';
+import { useSeo } from '../../components/Seo';
+import { trackEvent } from '../../components/Seo';
 
 const API = process.env.REACT_APP_API_URL || '/api';
 const GIFT_FEE = 13.99;
 
 export default function Gifts() {
+  useSeo({ title: 'Gift & Flower Delivery Mississauga | OSIPP Delivery', description: 'Send flowers, gift baskets and special-occasion gifts across Mississauga, Oakville and Milton. Simple request form, delivery fee $13.99. Order today.', path: '/gifts' });
   const { user } = useAuth();
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
@@ -22,6 +25,7 @@ export default function Gifts() {
     if (!form.address) return alert('Please enter your delivery address');
     setLoading(true);
     try {
+      trackEvent('generate_lead', { form_name: 'gift' });
       const res = await axios.post(`${API}/services/checkout`, {
         serviceType: 'gift',
         customer: { name: form.name, phone: form.phone, email: form.email, address: form.address, city: form.city, postalCode: form.postalCode },
@@ -35,7 +39,7 @@ export default function Gifts() {
     <div className="section">
       <div className="container" style={{ maxWidth: 640 }}>
         <div className="section-header" style={{ textAlign: 'center' }}>
-          <div className="section-title">Gifts</div>
+          <h1 className="section-title">Gift and Flower Delivery in Mississauga</h1>
           <div className="section-sub">Add a special touch to any delivery.</div>
         </div>
         <div className="adm-table-wrap" style={{ padding: 24 }}>

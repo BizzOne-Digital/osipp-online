@@ -432,3 +432,45 @@ textarea.form-input{resize:vertical}
   .adm-stat-grid{grid-template-columns:1fr}
   .adm-topbar{flex-direction:column;align-items:flex-start;gap:12px}
 }
+
+/* ── SEO landing pages ── */
+.lp-crumbs{font-size:13px;color:var(--gray);margin-bottom:18px}
+.lp-crumbs a{color:var(--gray);text-decoration:none}
+.lp-crumbs [aria-current]{color:var(--black);font-weight:600}
+.lp-h1{font-family:var(--font-d);font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.8px;line-height:1.15;margin-bottom:14px}
+.lp-intro{font-size:16px;line-height:1.75;color:#3a3530;margin-bottom:22px}
+.lp-ctas{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lp-ctas .btn-wa{padding:13px 20px;font-size:14px;text-decoration:none}
+.lp-call{text-decoration:none}
+.lp-trust{margin-top:16px;font-size:13px;font-weight:600;color:var(--gold-dk);background:var(--cream);border:1px solid var(--cream2);border-radius:8px;padding:10px 14px;display:inline-block}
+.lp-section{margin-top:40px}
+.lp-section h2{font-family:var(--font-d);font-size:clamp(21px,2.6vw,27px);font-weight:800;margin-bottom:12px}
+.lp-section h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.lp-section p,.lp-section li{font-size:15px;line-height:1.75;color:#3a3530}
+.lp-section p{margin-bottom:10px}
+.lp-section ul{padding-left:20px;margin-bottom:10px}
+.lp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.lp-card{display:flex;flex-direction:column;gap:4px;padding:16px;border:1.5px solid var(--gray-lt);border-radius:10px;text-decoration:none;color:var(--black);transition:border-color .2s}
+.lp-card:hover{border-color:var(--gold)}
+.lp-card span{font-size:13px;color:var(--gray)}
+.lp-table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}
+.lp-table th,.lp-table td{border:1px solid var(--gray-lt);padding:10px 12px;text-align:left}
+.lp-table th{background:var(--cream)}
+.lp-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px}
+.lp-links a{color:var(--gold-dk);font-weight:600;font-size:14px}
+.lp-faq{padding:14px 0;border-bottom:1px solid var(--gray-lt)}
+.lp-bottom{background:var(--cream);border-radius:14px;padding:28px}
+.footer-seo{border-top:1px solid rgba(255,255,255,.08);padding-top:22px;margin-bottom:24px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.footer-seo a{font-size:12px;color:rgba(255,255,255,.5)}
+.footer-seo a:hover{color:var(--gold-lt)}
+
+/* ── Sticky mobile action bar ── */
+.mobile-action-bar{display:none}
+@media(max-width:768px){
+  .mobile-action-bar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:90;background:white;border-top:1.5px solid var(--gray-lt);box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+  .mab-btn{display:flex;align-items:center;justify-content:center;padding:14px 0;font-size:14px;font-weight:700;text-decoration:none}
+  .mab-order{background:var(--gold);color:white}
+  .mab-call{color:var(--black)}
+  .mab-wa{background:#25D366;color:white}
+  body{padding-bottom:52px}
+}

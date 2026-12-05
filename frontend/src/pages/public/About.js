@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ArrowIcon } from '../../components/Icons';
+import { useSeo } from '../../components/Seo';
 
 export default function About() {
+  useSeo({ title: 'About OSIPP Delivery | Local Delivery in Mississauga', description: 'OSIPP is a local delivery service for beer, wine, spirits, groceries and gifts in Mississauga, Oakville and Milton. Fast, reliable and responsible.', path: '/about' });
   const stores = [
     ['Beer Store', 'All major brands, craft beers, cases and singles'],
     ['Liquor Store', 'Spirits, wine, champagne, pre-mixed cocktails'],
@@ -14,9 +16,10 @@ export default function About() {
         <div className="container">
           <div style={{ maxWidth: 580 }}>
             <div className="hero-eyebrow" style={{ background: 'rgba(196,133,58,.12)', border: '1px solid rgba(196,133,58,.3)', color: 'var(--gold-dk)' }}>Our Story</div>
-            <h2 style={{ fontFamily: 'var(--font-d)', fontSize: 'clamp(32px,4vw,48px)', fontWeight: 800, letterSpacing: '-1px', marginBottom: 16 }}>
-              Fast, Reliable &<br />Responsible Delivery
-            </h2>
+            <h1 style={{ fontFamily: 'var(--font-d)', fontSize: 'clamp(32px,4vw,48px)', fontWeight: 800, letterSpacing: '-1px', marginBottom: 16 }}>
+              About OSIPP Delivery
+            </h1>
+            <div style={{ fontSize: 20, fontWeight: 700, marginBottom: 12 }}>Fast, Reliable &amp; Responsible Delivery</div>
             <p style={{ fontSize: 16, color: 'var(--gray)', lineHeight: 1.7, maxWidth: 480 }}>
               O'SIPP Delivery brings your favourite beers, wines, spirits and convenience products right to your door in Mississauga, Oakville &amp; Milton. 19+ ID required at delivery.
             </p>

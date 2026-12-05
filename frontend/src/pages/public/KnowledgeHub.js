@@ -1,31 +1,22 @@
-import { useEffect } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import knowledgeHub from '../../data/knowledgeHub';
 import { ArrowIcon } from '../../components/Icons';
-
-// Sets the document <title> and meta description for this specific guide page — since this
-// is a client-rendered SPA (no server-side rendering), this at least gives search engines and
-// browser tabs/link-previews a unique, accurate title/description per guide instead of the
-// site-wide default from index.html.
-function usePageMeta(title, description) {
-  useEffect(() => {
-    const prevTitle = document.title;
-    document.title = `${title} | O'SIPP Delivery`;
-    let meta = document.querySelector('meta[name="description"]');
-    const prevDescription = meta ? meta.content : null;
-    if (meta) meta.setAttribute('content', description);
-    return () => {
-      document.title = prevTitle;
-      if (meta && prevDescription != null) meta.setAttribute('content', prevDescription);
-    };
-  }, [title, description]);
-}
+import { useSeo, graph, faqLd, breadcrumbLd, SITE_URL } from '../../components/Seo';
 
 export default function KnowledgeHub() {
   const { slug } = useParams();
   const guide = knowledgeHub[slug];
 
-  usePageMeta(guide ? guide.title : 'Knowledge Hub', guide ? guide.metaDescription : '');
+  useSeo(guide ? {
+    title: `${guide.title} | OSIPP Delivery`,
+    description: guide.metaDescription,
+    path: `/learn/${slug}`,
+    jsonLd: graph(
+      { '@type': 'Article', headline: guide.title, description: guide.metaDescription, publisher: { '@id': `${SITE_URL}/#business` }, mainEntityOfPage: `${SITE_URL}/learn/${slug}` },
+      breadcrumbLd([{ name: 'Home', path: '/' }, { name: guide.title, path: `/learn/${slug}` }]),
+      guide.qa?.length ? faqLd(guide.qa) : null,
+    ),
+  } : { title: 'OSIPP Delivery', noindex: true });
 
   if (!guide) return <Navigate to="/products" replace />;
 
@@ -39,7 +30,7 @@ export default function KnowledgeHub() {
         </div>
 
         <div className="section-header" style={{ textAlign: 'left' }}>
-          <div className="section-title">{guide.title}</div>
+          <h1 className="section-title">{guide.title}</h1>
           <div className="section-sub">{guide.intro}</div>
         </div>
 

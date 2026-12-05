@@ -2,10 +2,12 @@ import { useState, useEffect } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import axios from 'axios';
+import { useSeo } from '../../components/Seo';
 
 const API = process.env.REACT_APP_API_URL || '/api';
 
 export default function Account() {
+  useSeo({ title: 'OSIPP Delivery', noindex: true });
   const { user, isAuth, logout, loading: authLoading } = useAuth();
   const [orders, setOrders] = useState([]);
   const [tab, setTab] = useState('orders');

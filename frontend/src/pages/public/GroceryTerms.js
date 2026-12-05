@@ -1,3 +1,4 @@
+import { useSeo } from '../../components/Seo';
 const SECTIONS = [
   {
     title: 'Service Scope',
@@ -46,11 +47,12 @@ const SECTIONS = [
 ];
 
 export default function GroceryTerms() {
+  useSeo({ title: 'Delivery Terms & Policy | OSIPP Delivery', description: 'Delivery terms and policy for OSIPP Delivery grocery, alcohol and gift orders in Mississauga, Oakville and Milton.', path: '/grocery-terms' });
   return (
     <div className="section">
       <div className="container" style={{ maxWidth: 720 }}>
         <div className="section-header" style={{ textAlign: 'center' }}>
-          <div className="section-title">Delivery Terms &amp; Policy</div>
+          <h1 className="section-title">Delivery Terms &amp; Policy</h1>
           <div className="section-sub">Please read before placing a grocery pickup, delivery, or monthly plan request.</div>
         </div>
 

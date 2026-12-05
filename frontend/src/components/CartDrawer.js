@@ -3,6 +3,7 @@ import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { CloseIcon, ArrowIcon, BottleSVG, MinusIcon, PlusIcon } from './Icons';
 import axios from 'axios';
+import { trackEvent } from './Seo';
 
 const API = process.env.REACT_APP_API_URL || '/api';
 
@@ -49,6 +50,7 @@ export default function CartDrawer({ onClose }) {
     if (hasTobacco && !['stripe','card'].includes(payMethod)) return alert('Smoke/tobacco orders require advance payment by card — cash and e-transfer are not accepted for these orders.');
     if (deliveryTiming === 'scheduled' && (!scheduledDate || !scheduledTime)) return alert('Please choose a delivery date and time');
     setLoading(true);
+    trackEvent('begin_checkout', { currency: 'CAD' });
     const orderBody = {
       customer: form,
       items: items.map(i => ({ product: i._id, quantity: i.qty, variantIndex: i.variantIndex })),

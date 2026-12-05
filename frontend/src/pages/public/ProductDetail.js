@@ -5,6 +5,7 @@ import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
 import ProductCard from '../../components/ProductCard';
 import { PlusIcon, MinusIcon, CheckIcon, ArrowIcon, BottleSVG, TruckIcon, ShieldIcon } from '../../components/Icons';
+import { useSeo } from '../../components/Seo';
 
 const API = process.env.REACT_APP_API_URL || '/api';
 
@@ -28,6 +29,7 @@ const categoryGroupKey = (category, subCategory) => {
 };
 
 export default function ProductDetail() {
+  useSeo({ title: 'OSIPP Delivery', noindex: true });
   const { id } = useParams();
   const navigate = useNavigate();
   const { addItem, openCart } = useCart();

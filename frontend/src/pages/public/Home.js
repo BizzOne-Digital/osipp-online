@@ -4,6 +4,7 @@ import axios from 'axios';
 import ProductCard from '../../components/ProductCard';
 import { SearchIcon, ArrowIcon, TruckIcon, CartIcon, MapPinIcon, WhatsAppIcon, ShieldIcon, PhoneIcon } from '../../components/Icons';
 import { shuffle } from '../../utils/shuffle';
+import { useSeo, graph, faqLd } from '../../components/Seo';
 
 const API = process.env.REACT_APP_API_URL || '/api';
 
@@ -48,7 +49,16 @@ const CatStore = () => (
   </svg>
 );
 
+
+const HOME_FAQS = [
+  { q: 'How fast is alcohol delivery?', a: 'Most orders arrive in about 1 hour across Mississauga, Oakville and Milton, depending on your address and the time of day.' },
+  { q: 'How much does delivery cost?', a: 'Delivery starts at $4.99. Processing and handling charges are shown at checkout before you pay.' },
+  { q: 'Do I need ID for alcohol delivery?', a: 'Yes. The person receiving the order must be 19 or older and show valid government photo ID.' },
+  { q: 'Which areas do you deliver to?', a: 'We deliver across Mississauga, Oakville and Milton, including Port Credit, Streetsville, Glen Abbey, Bronte, Old Milton and more.' },
+];
+
 export default function Home() {
+  useSeo({ title: 'Alcohol Delivery Mississauga, Oakville & Milton | OSIPP', description: 'Beer, wine, spirits and convenience delivered in about 1 hour across Mississauga, Oakville and Milton. From $4.99. 19+ ID required. Order online now.', path: '/', jsonLd: graph(faqLd(HOME_FAQS)) });
   const navigate = useNavigate();
   const [featured, setFeatured] = useState([]);
   const [trending, setTrending] = useState([]);
@@ -102,7 +112,7 @@ export default function Home() {
               Delivering in Mississauga, Oakville &amp; Milton
             </div>
             <h1 className="hero-title">
-              O'SIPP Alcohol Delivery<br />Service <span className="gold">In Your City</span>
+              Fast Alcohol Delivery in <span className="gold">Mississauga, Oakville and Milton</span>
             </h1>
             <p className="hero-subtitle">
               Beer, wine, spirits & convenience store products delivered to your door in about 1 hour. 19+ ID required at delivery.
@@ -283,7 +293,7 @@ export default function Home() {
       <div className="how-section">
         <div className="container">
           <div style={{ textAlign: 'center' }}>
-            <div className="section-title" style={{ color: 'white' }}>How O'SIPP Works</div>
+            <h2 className="section-title" style={{ color: 'white' }}>How OSIPP Delivery Works</h2>
             <div style={{ color: 'rgba(255,255,255,.45)', fontSize: 15, marginTop: 8 }}>Delivery in 4 simple steps</div>
           </div>
           <div className="how-grid">
@@ -301,6 +311,42 @@ export default function Home() {
               </div>
             ))}
           </div>
+        </div>
+      </div>
+
+      {/* ── SEO text sections ── */}
+      <div className="section">
+        <div className="container lp" style={{ maxWidth: 900 }}>
+          <section className="lp-section" style={{ marginTop: 0 }}>
+            <h2>What we deliver</h2>
+            <p>OSIPP Delivery is a local delivery service for beer, wine, spirits and convenience items. Order a cold 24-pack for game night, a bottle of red for dinner, whisky or tequila for a party, or mixers, ice and snacks to go with it, all in one order. We also offer grocery and pharmacy pickup for seniors and gift and flower delivery.</p>
+            <div className="lp-cards">
+              <Link to="/beer-delivery" className="lp-card"><strong>Beer delivery</strong><span>Cases, tall cans and craft beer</span></Link>
+              <Link to="/wine-delivery" className="lp-card"><strong>Wine delivery</strong><span>Red, white, rosé and sparkling</span></Link>
+              <Link to="/liquor-delivery" className="lp-card"><strong>Liquor delivery</strong><span>Whisky, vodka, rum, tequila, gin</span></Link>
+              <Link to="/grocery" className="lp-card"><strong>Senior grocery</strong><span>Grocery and pharmacy pickup</span></Link>
+              <Link to="/gifts" className="lp-card"><strong>Gift delivery</strong><span>Flowers and gift baskets</span></Link>
+            </div>
+          </section>
+          <section className="lp-section">
+            <h2>Areas we serve</h2>
+            <p>We deliver across Mississauga, Oakville and Milton. Most orders arrive in about 1 hour, and delivery starts at $4.99 with processing and handling shown at checkout. From condos near Square One to family homes in Glen Abbey and Hawthorne Village, our local drivers bring your order to the door.</p>
+            <div className="lp-links">
+              <Link to="/alcohol-delivery-mississauga">Alcohol delivery Mississauga →</Link>
+              <Link to="/alcohol-delivery-oakville">Alcohol delivery Oakville →</Link>
+              <Link to="/alcohol-delivery-milton">Alcohol delivery Milton →</Link>
+              <Link to="/delivery-areas">All delivery areas →</Link>
+            </div>
+          </section>
+          <section className="lp-section">
+            <h2>Why order with OSIPP</h2>
+            <p>We are a local team, not a faceless app. You can call or text 905-462-2160 or message us on WhatsApp and talk to a real person about your order. You can combine beer, wine, spirits and convenience items in a single delivery, and we deliver responsibly: every order is handed only to someone 19 or older with valid government photo ID, and never left at the door.</p>
+          </section>
+          <section className="lp-section">
+            <h2>Frequently asked questions</h2>
+            {HOME_FAQS.map(f => <div key={f.q} className="lp-faq"><h3>{f.q}</h3><p>{f.a}</p></div>)}
+            <div className="lp-links" style={{ marginTop: 12 }}><Link to="/faq">See all delivery FAQs →</Link></div>
+          </section>
         </div>
       </div>
 

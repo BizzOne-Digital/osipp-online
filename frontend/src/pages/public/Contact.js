@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { PhoneIcon, WhatsAppIcon, InstagramIcon, MailIcon, CheckIcon, ArrowIcon } from '../../components/Icons';
+import { useSeo } from '../../components/Seo';
 
 export default function Contact() {
+  useSeo({ title: 'Contact OSIPP Delivery | Call, Text or WhatsApp', description: 'Call or text 905-462-2160, or message us on WhatsApp or Instagram. Delivery hours and service areas for Mississauga, Oakville and Milton.', path: '/contact' });
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', msg: '' });
   const upd = (k, v) => setForm(p => ({ ...p, [k]: v }));
@@ -10,7 +12,7 @@ export default function Contact() {
     <div className="section">
       <div className="container">
         <div className="section-header">
-          <div className="section-title">Contact Us</div>
+          <h1 className="section-title">Contact OSIPP Delivery</h1>
           <div className="section-sub">We're here to help — reach us on any channel</div>
         </div>
         <div className="contact-grid">

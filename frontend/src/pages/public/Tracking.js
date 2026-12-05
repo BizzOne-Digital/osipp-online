@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import axios from 'axios';
 import { ArrowIcon, SearchIcon, TruckIcon, MapPinIcon, CheckIcon } from '../../components/Icons';
+import { useSeo } from '../../components/Seo';
 
 const API = process.env.REACT_APP_API_URL || '/api';
 
@@ -13,6 +14,7 @@ const STATUS_STEPS = [
 ];
 
 export default function Tracking() {
+  useSeo({ title: 'OSIPP Delivery', noindex: true });
   const [orderId, setOrderId] = useState('');
   const [order, setOrder] = useState(null);
   const [error, setError] = useState('');

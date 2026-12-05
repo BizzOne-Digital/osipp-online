@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 import { ArrowIcon } from '../../components/Icons';
+import { useSeo } from '../../components/Seo';
+import { trackEvent } from '../../components/Seo';
 
 const API = process.env.REACT_APP_API_URL || '/api';
 const GROCERY_PICKUP_FEE = 19.99;
@@ -22,6 +24,7 @@ const card = (active) => ({
 });
 
 export default function Grocery() {
+  useSeo({ title: 'Grocery Delivery for Seniors Mississauga | OSIPP', description: 'Grocery and pharmacy pickup and delivery for seniors in Mississauga, Oakville and Milton. One-time or monthly plans, friendly drivers. Book by phone.', path: '/grocery' });
   const { user } = useAuth();
   // step: type -> plan(seniors only) -> billing(seniors monthly) -> form(one-time) -> success
   const [step, setStep] = useState('type');
@@ -46,6 +49,7 @@ export default function Grocery() {
     if (!form.items) return alert('Please enter your grocery/shopping list');
     setLoading(true);
     try {
+      trackEvent('generate_lead', { form_name: 'grocery_one_time' });
       const res = await axios.post(`${API}/services/checkout`, {
         serviceType: 'grocery-one-time', groceryType,
         customer: { name: form.name, phone: form.phone, email: form.email, address: form.address, unitBuzzer: form.unitBuzzer, city: form.city, postalCode: form.postalCode },
@@ -63,6 +67,7 @@ export default function Grocery() {
     if (!form.address) return alert('Please enter your delivery address');
     setLoading(true);
     try {
+      trackEvent('generate_lead', { form_name: 'grocery_plan' });
       const res = await axios.post(`${API}/services/plan-checkout`, {
         planCode, billingType, groceryType: 'seniors', frequency: form.frequency,
         customer: { name: form.name, phone: form.phone, email: form.email, address: form.address, unitBuzzer: form.unitBuzzer, city: form.city, postalCode: form.postalCode },
@@ -79,7 +84,7 @@ export default function Grocery() {
     <div className="section">
       <div className="container" style={{ maxWidth: 720 }}>
         <div className="section-header" style={{ textAlign: 'center' }}>
-          <div className="section-title">Grocery Pickup &amp; Delivery</div>
+          <h1 className="section-title">Grocery and Pharmacy Pickup for Seniors</h1>
           <div className="section-sub">We shop, pick up and deliver to your door across Mississauga, Oakville &amp; Milton.</div>
         </div>
 

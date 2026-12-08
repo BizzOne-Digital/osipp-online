@@ -474,3 +474,21 @@ textarea.form-input{resize:vertical}
   .mab-wa{background:#25D366;color:white}
   body{padding-bottom:52px}
 }
+
+/* ── Delivery photos (grocery + alcohol pages) ── */
+.gro-hero{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center;margin-bottom:36px}
+.gro-hero-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;background:var(--cream)}
+.gro-steps{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-weight:700;font-size:14px}
+.gro-steps span{border-left:3px solid var(--gold);padding-left:8px}
+.gro-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gro-card{display:flex;flex-direction:column;text-align:left;padding:0;border:1.5px solid var(--gray-lt);border-radius:16px;background:var(--cream);overflow:hidden;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,transform .2s}
+.gro-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.gro-card-img{width:100%;aspect-ratio:16/10;object-fit:cover;background:white}
+.gro-card-body{padding:18px 20px 22px}
+.gro-card-title{font-family:var(--font-d);font-size:19px;font-weight:800}
+.gro-card-sub{font-size:13px;color:var(--gray);margin:6px 0 14px}
+.gro-card-btn{padding:10px 20px;font-size:14px}
+.photo-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:24px}
+.photo-strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--cream)}
+@media(max-width:768px){.gro-hero,.gro-cards{grid-template-columns:1fr}}
+.prod-hero{margin-bottom:24px}.prod-hero .gro-hero-img{aspect-ratio:16/9}

@@ -27,7 +27,7 @@ const howItWorks = {
 
 const commonFaqs = (city) => [
   { q: `How fast is alcohol delivery in ${city}?`, a: `Most orders in ${city} arrive in about 1 hour, depending on your address, traffic and the time of day.` },
-  { q: 'How much is the delivery fee?', a: 'Delivery starts at $4.99. Processing and handling charges are shown at checkout before you pay.' },
+  { q: 'How much is the delivery fee?', a: 'Delivery starts at $4.99. Processing and handling charges are shown at checkout before you pay. New customers can use code OSIPPFREE for free delivery on their first order.' },
   { q: 'Do I need ID for alcohol delivery?', a: 'Yes. The person receiving the order must be 19 or older and show valid government photo ID. Orders are not left at the door.' },
   { q: 'What are your delivery hours?', a: 'Our current delivery hours are listed on the Contact page. You can also call or text 905-462-2160 to check before you order.' },
   { q: 'Can I order beer, wine and groceries in one order?', a: 'Yes. You can combine beer, wine, spirits and convenience items in a single order. Senior grocery and pharmacy pickups are booked through our Grocery page.' },
@@ -54,7 +54,7 @@ function cityPage({ slug, city, intro, neighbourhoods, local, faqs, popular }) {
     h1: `Alcohol Delivery in ${city}`,
     breadcrumb: `Alcohol Delivery ${city}`,
     service: { name: `Alcohol Delivery in ${city}`, serviceType: 'Alcohol delivery', areaServed: city },
-    intro,
+    intro: intro + ' New customers: use code OSIPPFREE for free delivery on your first order.',
     sections: [
       { h2: `What we deliver in ${city}`, cards: deliverCards },
       howItWorks,

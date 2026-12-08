@@ -4,6 +4,7 @@ import axios from 'axios';
 import ProductCard from '../../components/ProductCard';
 import { SearchIcon, CloseIcon } from '../../components/Icons';
 import { useSeo } from '../../components/Seo';
+import Photo from '../../components/Photo';
 
 const API = process.env.REACT_APP_API_URL || '/api';
 
@@ -155,9 +156,12 @@ export default function Products() {
   return (
     <div className="section">
       <div className="container">
-        <div className="section-header">
-          <h1 className="section-title">Shop Beer, Wine and Spirits</h1>
-          <div className="section-sub">{loading ? 'Loading products...' : `${total} products available`}</div>
+        <div className="gro-hero prod-hero">
+          <div>
+            <h1 className="section-title" style={{ textAlign: 'left' }}>Shop Beer, Wine and Spirits</h1>
+            <div className="section-sub" style={{ textAlign: 'left' }}>{loading ? 'Loading products...' : `${total} products available`}</div>
+          </div>
+          <Photo name="alcohol-hero.jpg" fallback="/images/photos/beer-delivery.jpg" alt="Cold beer and whisky delivered in Mississauga, Oakville and Milton" className="gro-hero-img" eager />
         </div>
 
         <div className="search-wrap" style={{ marginBottom: 20, boxShadow: 'none', border: '1.5px solid var(--gray-lt)', borderRadius: 'var(--r-md)' }}>

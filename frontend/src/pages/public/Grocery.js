@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { ArrowIcon } from '../../components/Icons';
 import { useSeo } from '../../components/Seo';
 import { trackEvent } from '../../components/Seo';
+import Photo from '../../components/Photo';
 
 const API = process.env.REACT_APP_API_URL || '/api';
 const GROCERY_PICKUP_FEE = 19.99;
@@ -82,11 +83,23 @@ export default function Grocery() {
 
   return (
     <div className="section">
-      <div className="container" style={{ maxWidth: 720 }}>
-        <div className="section-header" style={{ textAlign: 'center' }}>
-          <h1 className="section-title">Grocery and Pharmacy Pickup for Seniors</h1>
-          <div className="section-sub">We shop, pick up and deliver to your door across Mississauga, Oakville &amp; Milton.</div>
-        </div>
+      <div className="container" style={{ maxWidth: step === 'type' ? 1100 : 720 }}>
+        {step === 'type' ? (
+          <div className="gro-hero">
+            <div>
+              <h1 className="section-title" style={{ textAlign: 'left' }}>Grocery and Pharmacy Pickup for Seniors &amp; Residents</h1>
+              <div className="section-sub" style={{ textAlign: 'left' }}>Fresh groceries and everyday essentials, delivered to your home, apartment or residence across Mississauga, Oakville &amp; Milton.</div>
+              <div className="gro-steps"><span>1. Send your list</span><span>2. We shop &amp; pick up</span><span>3. Delivered to your door</span></div>
+              <a href="tel:+19054622160" className="btn-outline" style={{ marginTop: 18, textDecoration: 'none' }}>Call or text 905-462-2160</a>
+            </div>
+            <Photo name="grocery-hero.jpg" fallback="/images/grocery.png" alt="Fresh groceries in paper bags delivered by OSIPP in Mississauga" className="gro-hero-img" eager />
+          </div>
+        ) : (
+          <div className="section-header" style={{ textAlign: 'center' }}>
+            <h1 className="section-title">Grocery and Pharmacy Pickup for Seniors &amp; Residents</h1>
+            <div className="section-sub">We shop, pick up and deliver to your door across Mississauga, Oakville &amp; Milton.</div>
+          </div>
+        )}
 
         {/* progress hint */}
         {step !== 'success' && (
@@ -99,16 +112,31 @@ export default function Grocery() {
 
         {/* STEP 1: type */}
         {step === 'type' && (
-          <div style={{ display: 'grid', gap: 14 }}>
-            <button style={card(false)} onClick={() => { setGroceryType('household'); setPlan('one-time'); setStep('form'); }}>
-              <div style={{ fontFamily: 'var(--font-d)', fontSize: 18, fontWeight: 800 }}>One-Time Grocery Pickup &amp; Delivery</div>
-              <div style={{ fontSize: 13, color: 'var(--gray)', marginTop: 4 }}>Send us your list once — we shop &amp; deliver to your door.</div>
+          <>
+          <div className="gro-cards">
+            <button className="gro-card" onClick={() => { setGroceryType('household'); setPlan('one-time'); setStep('form'); }}>
+              <Photo name="grocery-one-time.jpg" fallback="/images/grocery.png" alt="Fresh vegetables and groceries in paper bags" className="gro-card-img" />
+              <div className="gro-card-body">
+                <div className="gro-card-title">One-Time Grocery Pickup &amp; Delivery</div>
+                <div className="gro-card-sub">Send us your list once — we shop &amp; deliver to your door.</div>
+                <span className="btn-primary gro-card-btn">Book Delivery <ArrowIcon /></span>
+              </div>
             </button>
-            <button style={card(false)} onClick={() => { setGroceryType('seniors'); setStep('plan'); }}>
-              <div style={{ fontFamily: 'var(--font-d)', fontSize: 18, fontWeight: 800 }}>Seniors Grocery Pickup</div>
-              <div style={{ fontSize: 13, color: 'var(--gray)', marginTop: 4 }}>Dedicated, caring grocery service for seniors — one-time or monthly plan.</div>
+            <button className="gro-card" onClick={() => { setGroceryType('seniors'); setStep('plan'); }}>
+              <Photo name="grocery-seniors.jpg" fallback="/images/grocery.png" alt="OSIPP driver delivering grocery bags to a senior at her door" className="gro-card-img" />
+              <div className="gro-card-body">
+                <div className="gro-card-title">Seniors &amp; Residents Grocery Pickup</div>
+                <div className="gro-card-sub">Caring grocery and pharmacy pickup for seniors and residents — one-time or monthly plan.</div>
+                <span className="btn-primary gro-card-btn">Book Delivery <ArrowIcon /></span>
+              </div>
             </button>
           </div>
+          <div className="photo-strip">
+            <Photo name="fresh-veggies.jpg" fallback="/images/grocery.png" alt="Fresh vegetables ready for grocery delivery" />
+            <Photo name="driver-grocery-bags.jpg" fallback="/images/convenience.png" alt="Delivery driver holding grocery bags" />
+            <Photo name="flowers.jpg" fallback="/images/gift.png" alt="Fresh flower bouquet for delivery" />
+          </div>
+          </>
         )}
 
         {/* STEP 2: Seniors — info, monthly plans (payable), or one-time pickup */}

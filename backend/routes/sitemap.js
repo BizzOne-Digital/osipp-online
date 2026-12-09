@@ -7,7 +7,7 @@ const SITE = 'https://www.osipp.ca';
 const STATIC_PAGES = [
   '/', '/products', '/grocery', '/gifts', '/about', '/contact', '/blog', '/faq', '/delivery-areas',
   '/alcohol-delivery-mississauga', '/alcohol-delivery-oakville', '/alcohol-delivery-milton',
-  '/beer-delivery', '/wine-delivery', '/liquor-delivery', '/grocery-terms',
+  '/beer-delivery', '/wine-delivery', '/liquor-delivery', '/grocery-terms', '/bars-restaurants',
 ];
 // Keep in sync with frontend/src/data/knowledgeHub.js keys.
 const LEARN_SLUGS = ['beer', 'canadian-whisky', 'scotch-whisky', 'tequila', 'vodka', 'cocktails', 'canadian-whisky-vs-scotch-vs-bourbon', 'alcohol-comparison'];

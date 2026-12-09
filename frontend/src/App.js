@@ -30,6 +30,7 @@ import Account from './pages/public/Account';
 import Wishlist from './pages/public/Wishlist';
 import LandingPage from './pages/public/LandingPage';
 import NotFound from './pages/public/NotFound';
+import BarsRestaurants from './pages/public/BarsRestaurants';
 import MobileActionBar from './components/MobileActionBar';
 import seoPages from './data/seoPages';
 import Seo from './components/Seo';
@@ -111,6 +112,7 @@ export default function App() {
             <Route path="/register" element={<CustomerRegister />} />
             <Route path="/account" element={<Account />} />
             <Route path="/wishlist" element={<Wishlist />} />
+            <Route path="/bars-restaurants" element={<BarsRestaurants />} />
             {Object.entries(seoPages).map(([slug, page]) => (
               <Route key={slug} path={`/${slug}`} element={<LandingPage page={page} />} />
             ))}

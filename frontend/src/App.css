@@ -492,3 +492,53 @@ textarea.form-input{resize:vertical}
 .photo-strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--cream)}
 @media(max-width:768px){.gro-hero,.gro-cards{grid-template-columns:1fr}}
 .prod-hero{margin-bottom:24px}.prod-hero .gro-hero-img{aspect-ratio:16/9}
+
+/* ── Bars & Restaurants (B2B) ── */
+.b2b{background:#F6F7F9;padding:40px 0 60px}
+.b2b-eyebrow{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold-dk);margin-bottom:12px}
+.b2b-h1{font-family:var(--font-d);font-size:clamp(36px,6vw,54px);font-weight:800;letter-spacing:-1.5px;line-height:1.05;margin-bottom:18px}
+.b2b-h2{font-family:var(--font-d);font-size:24px;font-weight:800;margin:28px 0 6px}
+.b2b-h3{font-family:var(--font-d);font-size:22px;font-weight:800;line-height:1.3;margin-bottom:10px}
+.b2b-lead{font-size:16px;line-height:1.7;color:#55595f;margin-bottom:18px}
+.b2b-muted{font-size:15px;line-height:1.7;color:#55595f}
+.b2b-muted a,.b2b-small a{color:inherit;text-decoration:underline}
+.b2b-small{font-size:13.5px;line-height:1.7;color:#6b6f75;margin-top:12px}
+.b2b-pill{display:inline-block;background:#FDF0D5;color:var(--gold-dk);font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;margin-bottom:18px}
+.b2b-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.b2b-card{text-align:left;background:white;border:1.5px solid #E3E5E8;border-radius:16px;padding:24px 26px;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s}
+.b2b-card:hover{border-color:var(--gold)}
+.b2b-card h3{font-family:var(--font-d);font-size:24px;font-weight:800;margin-bottom:8px}
+.b2b-card p{font-size:15px;line-height:1.6;color:#55595f;margin-bottom:16px}
+.b2b-card span{font-weight:700;color:var(--gold-dk)}
+.b2b-box{background:white;border:1.5px solid #E3E5E8;border-radius:16px;padding:26px;margin-top:22px}
+.b2b-btns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.b2b-btn{display:flex;align-items:center;justify-content:center;padding:15px;border-radius:8px;color:white;font-weight:700;font-size:16px;text-decoration:none}
+.b2b-btn-gold{background:#B5791B}.b2b-btn-green{background:#1A7340}
+.b2b-call{display:block;text-align:center;margin-top:12px;font-size:14px;color:#55595f}
+.b2b-hr{border:none;border-top:1px solid #DDE0E4;margin:36px 0 28px}
+.b2b-table-wrap{background:white;border:1.5px solid #E3E5E8;border-radius:16px;overflow-x:auto}
+.b2b-table{width:100%;border-collapse:collapse;font-size:15px}
+.b2b-table th,.b2b-table td{padding:16px 14px;text-align:left;border-bottom:1px solid #ECEEF0}
+.b2b-table thead th{background:#F1F2F4;font-size:14px}
+.b2b-table tbody tr:last-child th,.b2b-table tbody tr:last-child td{border-bottom:none}
+.b2b-total{color:#1A7340;font-weight:800}
+.b2b-overlay{position:fixed;inset:0;background:rgba(20,22,26,.55);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
+.b2b-modal{background:white;border-radius:18px;padding:20px 22px 22px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto}
+.b2b-close{background:white;border:2px solid var(--gold);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}
+.b2b-modal-title{font-family:var(--font-d);font-size:22px;font-weight:800;margin:6px 0 6px}
+.b2b-modal-sub{font-size:13px;color:#6b6f75;margin-bottom:16px}
+.b2b-field{display:block;margin-bottom:14px}
+.b2b-field span{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.b2b-field input,.b2b-field select,.b2b-field textarea{width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #D9DCE0;border-radius:8px;font-size:16px;font-family:inherit;background:white}
+.b2b-check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin:6px 0 14px}
+.b2b-check input{width:20px;height:20px;flex-shrink:0;margin-top:2px}
+.b2b-error{color:#B42318;font-size:13.5px;font-weight:600;margin-bottom:10px}
+.b2b-primary{width:100%;padding:15px;border:none;border-radius:8px;background:#B5791B;color:white;font-weight:700;font-size:16px;cursor:pointer}
+.b2b-wa{background:#1A7340}
+.b2b-link{width:100%;margin-top:10px;background:none;border:none;color:var(--gold-dk);font-weight:700;cursor:pointer;padding:8px}
+.b2b-foot{font-size:12.5px;line-height:1.6;color:#6b6f75;margin-top:12px}
+.b2b-review{margin:0 0 16px}
+.b2b-review div{padding:10px 0;border-bottom:1px solid #ECEEF0}
+.b2b-review dt{font-size:12.5px;color:#6b6f75}
+.b2b-review dd{margin:2px 0 0;font-size:15px;white-space:pre-line}
+@media(max-width:640px){.b2b-cards{grid-template-columns:1fr}.b2b-btns{grid-template-columns:1fr 1fr}}

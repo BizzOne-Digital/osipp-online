@@ -282,6 +282,7 @@ export const footerSeoLinks = [
   ...CITY_LINKS, ...CATEGORY_LINKS,
   { to: '/grocery', label: 'Grocery delivery for seniors' },
   { to: '/gifts', label: 'Gift delivery' },
+  { to: '/bars-restaurants', label: 'Bars & restaurants' },
   { to: '/faq', label: 'FAQ' },
   { to: '/delivery-areas', label: 'Delivery areas' },
 ];

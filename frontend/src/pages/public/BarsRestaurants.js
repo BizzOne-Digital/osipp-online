@@ -15,7 +15,8 @@ const PRICING = [
   ['1–3 cases', '$18.99', '$15.99', '$34.98'],
   ['4–5 cases', '$27.99', '$15.99', '$43.98'],
   ['6–10 cases', '$45.99', '$28.99', '$74.98'],
-  ['11–20 cases', '$75.99', '$54.99', '$130.98'],
+  ['11–15 cases', '$59.99', '$28.99', '$88.98'],
+  ['16–20 cases', '$75.99', '$35.99', '$111.98'],
 ];
 
 const TIME_OPTIONS = ['As soon as possible', 'Morning (9am – 12pm)', 'Afternoon (12pm – 4pm)', 'Evening (4pm – 8pm)'];
@@ -201,15 +202,17 @@ export default function BarsRestaurants() {
         <div className="b2b-eyebrow">Pickup &amp; Shopping</div>
         <h2 className="b2b-h2" style={{ fontSize: 'clamp(24px,3vw,30px)' }}>Simple pricing by case count</h2>
         <p className="b2b-lead">Choose pickup for your prepaid order, or add our shopping service. All prices are in CAD.</p>
+        <h3 className="b2b-h3">The price you see is the price you pay.</h3>
         <div className="b2b-table-wrap">
           <table className="b2b-table">
-            <thead><tr><th>Order size</th><th>Pickup only</th><th>Shopping fee</th><th>Shopping + delivery total</th></tr></thead>
+            <thead><tr><th>Order size</th><th>Prepaid pickup and delivery</th><th>Shopping fee</th><th>Shopping + delivery total</th></tr></thead>
             <tbody>{PRICING.map(r => (
               <tr key={r[0]}><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td><td className="b2b-total">{r[3]}</td></tr>
             ))}</tbody>
           </table>
         </div>
-        <p className="b2b-small">Shopping + delivery total includes the pickup charge and shopping fee. The $15.99 shopping fee applies to orders up to 5 cases. Product costs are separate.</p>
+        <p className="b2b-small">All service prices are final and include any applicable taxes. Alcohol and other product costs are separate.</p>
+        <p className="b2b-small">Shopping + delivery total includes the pickup charge and shopping fee.</p>
         <p className="b2b-small">More than 20 cases? <a href={WA('Hi OSIPP, I need a quote for an order of more than 20 cases for my restaurant.')} target="_blank" rel="noopener noreferrer">Contact us for a quote</a>.</p>
         <p className="b2b-small" style={{ textAlign: 'center', marginTop: 32 }}>OSIPP Delivery · {B2B_CITIES}</p>
       </div>

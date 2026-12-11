@@ -187,14 +187,15 @@ export default function Home() {
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: 32 }}>
             <div className="section-title">What can we get you?</div>
-            <div className="section-sub">Alcohol, groceries, convenience &amp; gifts — delivered.</div>
+            <div className="section-sub">Alcohol, groceries, convenience, gifts &amp; bar and restaurant supply — delivered.</div>
           </div>
-          <div className="cat-grid" style={{ marginTop: 0 }}>
+          <div className="cat-grid cat-grid-5" style={{ marginTop: 0 }}>
             {[
               { to: '/products', label: 'Alcohol', sub: 'Beer, wine, spirits & RTD', cls: 'wine', img: '/images/alcohal.png' },
               { to: '/grocery', label: 'Grocery Pickup & Delivery', sub: 'Household & seniors — one-time or monthly', cls: 'store', img: '/images/grocery.png' },
               { to: '/products?cat=Convenience', label: 'Convenience', sub: 'Snacks, mixers, ice & more', cls: 'beer', img: '/images/convenience.png' },
               { to: '/gifts', label: 'Gifts', sub: 'Flowers, cards & special occasions', cls: 'spirits', img: '/images/gift.png' },
+              { to: '/bars-restaurants', label: 'Bars & Restaurants', sub: 'Order pickup & shopping for your business', cls: 'bars', img: '/images/bars-restaurants.png' },
             ].map(s => (
               <Link key={s.to} to={s.to} className={`cat-card ${s.cls}`} style={{ paddingTop: 26 }}>
                 <div style={{ height: 96, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 10 }}>

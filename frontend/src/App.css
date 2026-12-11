@@ -542,3 +542,12 @@ textarea.form-input{resize:vertical}
 .b2b-review dt{font-size:12.5px;color:#6b6f75}
 .b2b-review dd{margin:2px 0 0;font-size:15px;white-space:pre-line}
 @media(max-width:640px){.b2b-cards{grid-template-columns:1fr}.b2b-btns{grid-template-columns:1fr 1fr}}
+.b2b-note{background:#E7F4EA;color:#14532D;font-weight:700;font-size:16px;line-height:1.5;border-radius:12px;padding:16px 18px;margin-top:16px}
+.b2b-faq-group{margin-top:22px}
+.b2b-faq-title{font-size:15px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--gold-dk);margin-bottom:8px}
+.b2b-faq{background:white;border:1.5px solid #E3E5E8;border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.b2b-faq summary{font-weight:700;font-size:15.5px;cursor:pointer;list-style-position:outside}
+.b2b-faq p{font-size:14.5px;line-height:1.7;color:#55595f;margin:10px 0 0}
+.cat-card.bars{background:#F6EEDD;border-color:#D9BE8C}.cat-card:hover.bars{border-color:var(--gold-dk)}
+@media(min-width:1025px){.cat-grid.cat-grid-5{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:1024px){.cat-grid.cat-grid-5 .cat-card.bars{grid-column:1/-1}}

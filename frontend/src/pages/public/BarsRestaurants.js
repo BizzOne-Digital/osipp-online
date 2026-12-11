@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useSeo, graph, breadcrumbLd, SITE_URL, trackEvent } from '../../components/Seo';
+import { useSeo, graph, breadcrumbLd, faqLd, SITE_URL, trackEvent } from '../../components/Seo';
 
 // Bars & Restaurants (B2B) page. Orders are NOT saved anywhere: each form builds a WhatsApp
 // message and opens WhatsApp — nothing is sent until the customer presses Send there.
@@ -17,6 +17,42 @@ const PRICING = [
   ['6–10 cases', '$45.99', '$28.99', '$74.98'],
   ['11–15 cases', '$59.99', '$28.99', '$88.98'],
   ['16–20 cases', '$75.99', '$35.99', '$111.98'],
+];
+
+
+const FAQ_GROUPS = [
+  { title: 'Services, pricing and delivery', items: [
+    ['What services does OSIPP offer?', 'We collect prepaid alcohol orders and deliver them to your establishment. You can also send us your shopping list and request our shopping and delivery service.'],
+    ['Which areas do you serve?', 'Mississauga, Oakville, Milton, Etobicoke and Brampton.'],
+    ['Can you collect an order we have already paid for?', 'Yes. Send us the pickup location, order reference, delivery address and preferred time. We confirm pickup requirements before booking.'],
+    ['Can you shop for our restaurant?', 'Yes. Send your product list, sizes and quantities. We confirm availability, product costs, service fees and purchase arrangements before accepting your request.'],
+    ["Can OSIPP shop using our establishment's liquor licence number?", "Yes. If you would like us to shop under your establishment's liquor licence, please provide your licence number so we can confirm purchase requirements and arrange shopping."],
+    ['Whose name should we provide when placing a prepaid pickup order?', "Contact OSIPP before placing your order to request the pickup person's name. We will provide the name for you to add as the authorized pickup person when ordering with the retailer, helping avoid any delays or interruptions at the pickup location."],
+  ] },
+  { title: 'Pricing & payment', items: [
+    ['How much does the service cost?', 'Prepaid pickup and delivery: 1-3 cases $18.99, 4-5 cases $27.99, 6-10 cases $45.99, 11-15 cases $59.99, 16-20 cases $75.99. Shopping and delivery: 1-3 cases $34.98, 4-5 cases $43.98, 6-10 cases $74.98, 11-15 cases $88.98, 16-20 cases $111.98. All prices are in CAD. Service prices include any applicable taxes. Alcohol and other product costs are separate.', 'cost'],
+    ['Do we pay the shopping fee for a prepaid order?', 'No. If your order is already purchased and ready for collection, you pay only the prepaid pickup and delivery fee.'],
+    ['Can you handle more than 20 cases?', 'Contact us with your order details for a quote and availability.'],
+    ['How does payment work?', "No payment is needed to submit a request. We prefer cash or e-transfer to avoid card processing charges. Any applicable credit card surcharge will be disclosed before payment. For prepaid pickup, your products are paid for separately through your establishment's authorized account."],
+    ['How is payment calculated when you shop under our liquor licence?', "We shop under your establishment's liquor licence number and let you know the final product total after shopping, along with our shopping and delivery fees. You can then choose how you would like to pay: cash, e-transfer or a secure payment link. Card payments through the payment link may incur processing fees, which will be disclosed before payment."],
+  ] },
+  { title: 'Booking & delivery', items: [
+    ['Do you charge extra for last-minute requests?', 'We do not charge extra for last-minute requests. Last-minute requests depend on driver availability, store hours and order readiness.'],
+    ['How quickly can you deliver?', 'We confirm an estimated delivery time before booking, based on your order size, pickup location, destination and driver availability.'],
+    ['Does submitting a form confirm our booking?', 'No. Your booking is confirmed once OSIPP has reviewed and accepted the details, pricing and timing.'],
+    ['How do we place a request?', 'Use either service form on our website, or text or WhatsApp 905-462-2160. Send your business name, delivery address, order details and preferred time.'],
+    ['What happens after we complete the website form?', 'You review your details and continue to WhatsApp. Press Send in WhatsApp to send your request to OSIPP.'],
+    ['Can we arrange regular deliveries?', 'Contact us with your preferred days, typical order size and pickup locations to discuss recurring delivery arrangements.'],
+    ['Does OSIPP provide a receipt for the products purchased?', 'Yes, we provide a product receipt with every purchase. Please let us know when placing your order if you require a detailed, itemized receipt.'],
+    ['Does the OSIPP driver help unload the products?', "The driver's responsibility is to pick up or shop for your requested order and bring it to your delivery location. A staff member must be available to unload the cases and check them against the order list before the driver leaves."],
+    ['When is payment required?', 'After shopping, we share your final total. E-transfer and payment-link payments must be completed before delivery. For cash orders, the driver collects payment at the delivery location. Any applicable card processing fees will be disclosed before payment.'],
+  ] },
+];
+const ALL_FAQS = FAQ_GROUPS.flatMap(g => g.items);
+const CASE_SIZES = [
+  ['Bottles of 750 mL or less', 'A pack of 12 or 20 bottles'],
+  ['Bottles of 1 L, 1.5 L or 1.75 L', 'A pack of 6 or 8 bottles'],
+  ['Beer or coolers (cans or bottles)', 'A pack of 15, 24 or 28 cans/bottles'],
 ];
 
 const TIME_OPTIONS = ['As soon as possible', 'Morning (9am – 12pm)', 'Afternoon (12pm – 4pm)', 'Evening (4pm – 8pm)'];
@@ -40,6 +76,7 @@ const SHOP_FIELDS = [
   { k: 'phone', label: 'Phone number', req: true, type: 'tel' },
   { k: 'address', label: 'Delivery address', req: true, ph: 'Street address, city and postal code' },
   { k: 'list', label: 'Shopping list', req: true, area: true, ph: 'Product names, sizes and quantities. Add a preferred store or substitutions, if any.' },
+  { k: 'date', label: 'Date needed', req: true, type: 'date' },
   { k: 'when', label: 'When do you need it?', req: true, options: TIME_OPTIONS },
 ];
 
@@ -158,6 +195,7 @@ export default function BarsRestaurants() {
         areaServed: ['Mississauga', 'Oakville', 'Milton', 'Etobicoke', 'Brampton'].map(name => ({ '@type': 'City', name })),
         url: `${SITE_URL}/bars-restaurants` },
       breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Bars & Restaurants', path: '/bars-restaurants' }]),
+      faqLd(ALL_FAQS.map(([q, a]) => ({ q, a }))),
     ),
   });
 
@@ -205,15 +243,50 @@ export default function BarsRestaurants() {
         <h3 className="b2b-h3">The price you see is the price you pay.</h3>
         <div className="b2b-table-wrap">
           <table className="b2b-table">
-            <thead><tr><th>Order size</th><th>Prepaid pickup and delivery</th><th>Shopping fee</th><th>Shopping + delivery total</th></tr></thead>
+            <thead><tr><th>Order size</th><th>Prepaid pickup and delivery</th><th>Shopping fee</th><th>Total service fee: shopping + delivery</th></tr></thead>
             <tbody>{PRICING.map(r => (
               <tr key={r[0]}><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td><td className="b2b-total">{r[3]}</td></tr>
             ))}</tbody>
           </table>
         </div>
+        <div className="b2b-note">Choosing prepaid pickup &amp; delivery? Pay only the amount in that column. The shopping fee applies only if we shop for you.</div>
         <p className="b2b-small">All service prices are final and include any applicable taxes. Alcohol and other product costs are separate.</p>
-        <p className="b2b-small">Shopping + delivery total includes the pickup charge and shopping fee.</p>
+        <p className="b2b-small">Total service fee: shopping + delivery includes the pickup charge and shopping fee.</p>
         <p className="b2b-small">More than 20 cases? <a href={WA('Hi OSIPP, I need a quote for an order of more than 20 cases for my restaurant.')} target="_blank" rel="noopener noreferrer">Contact us for a quote</a>.</p>
+
+        <h3 className="b2b-h3" style={{ marginTop: 28 }}>What counts as one case?</h3>
+        <div className="b2b-table-wrap">
+          <table className="b2b-table">
+            <thead><tr><th>Product</th><th>One case</th></tr></thead>
+            <tbody>{CASE_SIZES.map(r => <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td></tr>)}</tbody>
+          </table>
+        </div>
+
+        <hr className="b2b-hr" />
+        <div className="b2b-eyebrow">FAQ</div>
+        <h2 className="b2b-h2" style={{ fontSize: 'clamp(24px,3vw,30px)' }}>Frequently asked questions</h2>
+        {FAQ_GROUPS.map(g => (
+          <div key={g.title} className="b2b-faq-group">
+            <h3 className="b2b-faq-title">{g.title}</h3>
+            {g.items.map(([q, a, kind]) => (
+              <details key={q} className="b2b-faq">
+                <summary>{q}</summary>
+                {kind === 'cost' ? (
+                  <div>
+                    <div className="b2b-table-wrap" style={{ margin: '8px 0' }}>
+                      <table className="b2b-table">
+                        <thead><tr><th>Order size</th><th>Prepaid pickup &amp; delivery</th><th>Shopping &amp; delivery</th></tr></thead>
+                        <tbody>{PRICING.map(r => <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td><td>{r[3]}</td></tr>)}</tbody>
+                      </table>
+                    </div>
+                    <p>All prices are in CAD. Service prices include any applicable taxes. <strong>Alcohol and other product costs are separate.</strong></p>
+                  </div>
+                ) : <p>{a}</p>}
+              </details>
+            ))}
+          </div>
+        ))}
+
         <p className="b2b-small" style={{ textAlign: 'center', marginTop: 32 }}>OSIPP Delivery · {B2B_CITIES}</p>
       </div>
       {modal && <RequestModal type={modal} onClose={() => setModal(null)} />}

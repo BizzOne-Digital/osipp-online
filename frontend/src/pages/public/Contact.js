@@ -36,9 +36,9 @@ export default function Contact() {
             <div className="hours-box">
               <div className="hours-title">Delivery Hours</div>
               <div style={{ fontSize: 14, lineHeight: 1.8 }}>
-                <div>Mon – Thu: 11am – 11pm</div>
-                <div>Fri – Sat: 11am – 1am</div>
-                <div>Sunday: 12pm – 10pm</div>
+                <div>Mon – Thu: 9:30am – 8:30pm</div>
+                <div>Fri – Sat: 9:30am – 9:30pm</div>
+                <div>Sunday: 9:30am – 7:30pm</div>
               </div>
             </div>
           </div>

@@ -29,7 +29,7 @@ const commonFaqs = (city) => [
   { q: `How fast is alcohol delivery in ${city}?`, a: `Most orders in ${city} arrive in about 1 hour, depending on your address, traffic and the time of day.` },
   { q: 'How much is the delivery fee?', a: 'Delivery starts at $4.99. Processing and handling charges are shown at checkout before you pay. New customers can use code OSIPPFREE for free delivery on their first order.' },
   { q: 'Do I need ID for alcohol delivery?', a: 'Yes. The person receiving the order must be 19 or older and show valid government photo ID. Orders are not left at the door.' },
-  { q: 'What are your delivery hours?', a: 'Our current delivery hours are listed on the Contact page. You can also call or text 905-462-2160 to check before you order.' },
+  { q: 'What are your delivery hours?', a: 'We deliver Monday to Thursday 9:30 AM to 8:30 PM, Friday and Saturday 9:30 AM to 9:30 PM, and Sunday 9:30 AM to 7:30 PM. You can also call or text 905-462-2160 to check before you order.' },
   { q: 'Can I order beer, wine and groceries in one order?', a: 'Yes. You can combine beer, wine, spirits and convenience items in a single order. Senior grocery and pharmacy pickups are booked through our Grocery page.' },
 ];
 
@@ -66,7 +66,7 @@ function cityPage({ slug, city, intro, neighbourhoods, local, faqs, popular }) {
           ['Delivery fee', 'From $4.99 (processing and handling shown at checkout)'],
           ['Typical delivery time', 'About 1 hour for most orders'],
           ['ID check', '19+ government photo ID at the door'],
-          ['Hours', 'See our Contact page or call 905-462-2160'],
+          ['Hours', 'Mon–Thu 9:30am–8:30pm, Fri–Sat 9:30am–9:30pm, Sun 9:30am–7:30pm'],
         ] } },
       { h2: 'Why order with OSIPP', p: local },
       { h2: `Popular orders in ${city}`, p: [popular], links: [
@@ -240,7 +240,7 @@ const seoPages = {
       { q: 'What happens if no one 19+ is home?', a: 'We cannot leave alcohol at the door or with anyone under 19 or who appears intoxicated. If no one can show valid ID, the order is returned. Call us to rebook.' },
       { q: 'How fast is delivery?', a: 'Most orders arrive in about 1 hour, depending on your address, traffic and the time of day.' },
       { q: 'How much is the delivery fee?', a: 'Delivery starts at $4.99. Processing and handling charges are shown at checkout before you pay. Gift deliveries have their own fee, shown on the Gifts page.' },
-      { q: 'What are your delivery hours?', a: 'Our current delivery hours are listed on the Contact page. You can also call or text 905-462-2160.' },
+      { q: 'What are your delivery hours?', a: 'We deliver Monday to Thursday 9:30 AM to 8:30 PM, Friday and Saturday 9:30 AM to 9:30 PM, and Sunday 9:30 AM to 7:30 PM. You can also call or text 905-462-2160.' },
       { q: 'Which areas do you deliver to?', a: 'We deliver across Mississauga, Oakville and Milton. See the Delivery Areas page for neighbourhoods.' },
       { q: 'How can I pay?', a: 'You can pay online at checkout. Ask our team by phone or WhatsApp about other payment options for your order.' },
       { q: 'Can I order beer, wine and groceries in one order?', a: 'Yes. Beer, wine, spirits and convenience items can go in one order. Senior grocery and pharmacy pickups are booked through our Grocery page.' },

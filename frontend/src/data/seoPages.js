@@ -16,14 +16,10 @@ const CATEGORY_LINKS = [
   { to: '/liquor-delivery', label: 'Liquor and spirits delivery' },
 ];
 
-const howItWorks = {
-  h2: 'How it works',
-  list: [
-    'Choose your beer, wine, spirits or convenience items online, or call, text or WhatsApp us your order.',
-    'Pay online at checkout, or arrange cash, card or Interac with our team.',
-    'Your driver arrives in about 1 hour. Show valid 19+ government photo ID at the door and you are done.',
-  ],
-};
+const STEP_CHOOSE = 'Choose your beer, wine, spirits or convenience items online, or call, text or WhatsApp us your order.';
+const STEP_PAY = 'Pay online at checkout, or arrange cash, card or Interac with our team.';
+const STEP_ID = 'Your driver arrives in about 1 hour. Show valid 19+ government photo ID at the door and you are done.';
+const howItWorks = { h2: 'How it works', list: [STEP_CHOOSE, STEP_PAY, STEP_ID] };
 
 const commonFaqs = (city) => [
   { q: `How fast is alcohol delivery in ${city}?`, a: `Most orders in ${city} arrive in about 1 hour, depending on your address, traffic and the time of day.` },
@@ -41,7 +37,7 @@ const deliverCards = [
   { to: '/grocery', label: 'Senior grocery', text: 'Grocery and pharmacy pickup for seniors.' },
 ];
 
-function cityPage({ slug, city, intro, neighbourhoods, local, faqs, popular }) {
+function cityPage({ slug, city, intro, neighbourhoods, local, faqs, popular, steps }) {
   const others = CITY_LINKS.filter(l => l.to !== `/${slug}`);
   return {
     path: `/${slug}`,
@@ -57,7 +53,7 @@ function cityPage({ slug, city, intro, neighbourhoods, local, faqs, popular }) {
     intro: intro + ' New customers: use code OSIPPFREE for free delivery on your first order.',
     sections: [
       { h2: `What we deliver in ${city}`, cards: deliverCards },
-      howItWorks,
+      steps ? { h2: 'How it works', list: steps } : howItWorks,
       { h2: `Neighbourhoods we serve in ${city}`, p: [`We deliver across ${city}, including:`], list: neighbourhoods,
         links: [{ to: '/delivery-areas', label: 'See all OSIPP delivery areas' }] },
       { h2: `Delivery hours and fees in ${city}`, table: {
@@ -120,6 +116,7 @@ const seoPages = {
       'Oakville orders lean towards wine and premium spirits, so we keep a good range of reds, whites, sparkling wine and aged whisky. If you are hosting near the lake or sending a bottle to a friend in Glen Abbey, we can help you choose.',
       'Our drivers cover Oakville from the QEW corridor to the north end, and you can reach us by phone or WhatsApp at any point to check on your order. Every delivery includes a 19+ ID check at the door.',
     ],
+    steps: ['Whether you are in Bronte, Old Oakville or Glen Abbey, pick your order online or call, text or WhatsApp us.', STEP_ID],
     popular: 'In Oakville, popular orders include sparkling wine for celebrations, mixed cases of red and white wine, single malt and Canadian whisky, craft beer and premium tequila for weekend gatherings.',
   }),
   'alcohol-delivery-milton': cityPage({
@@ -131,6 +128,7 @@ const seoPages = {
       'Many Milton families live in newer subdivisions like Willmott, Ford and Hawthorne Village. A delivery saves the drive and the wait at the checkout, especially on busy weekends and for backyard barbecues.',
       'We bring beer, wine, spirits and convenience items together in one order, and our drivers check 19+ ID at every door. If you have a question before ordering, call or WhatsApp us and a local team member will answer.',
     ],
+    steps: [STEP_CHOOSE, STEP_ID],
     popular: 'Milton orders are often family and backyard favourites: 24-packs and 30-packs of beer, coolers and seltzers, boxed and bottled wine, plus rum and vodka with mixers and ice.',
   }),
 

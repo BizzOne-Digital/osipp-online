@@ -2,14 +2,20 @@ import { useState } from 'react';
 import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 import { ArrowIcon } from '../../components/Icons';
-import { useSeo } from '../../components/Seo';
+import { useSeo, graph, faqLd } from '../../components/Seo';
 import { trackEvent } from '../../components/Seo';
 
 const API = process.env.REACT_APP_API_URL || '/api';
 const GIFT_FEE = 13.99;
 
+const GIFT_FAQS = [
+  { q: 'How much is gift delivery?', a: 'The gift delivery fee is $13.99. The cost of the gift itself is arranged and paid separately when we confirm the details.' },
+  { q: 'Which areas do you deliver gifts to?', a: 'Mississauga, Oakville and Milton.' },
+  { q: 'Can I send a gift to someone else?', a: "Yes. Enter the recipient's delivery address and add a note on the form." },
+];
+
 export default function Gifts() {
-  useSeo({ title: 'Gift & Flower Delivery Mississauga | OSIPP Delivery', description: 'Send flowers, gift baskets and special-occasion gifts across Mississauga, Oakville and Milton. Simple request form, delivery fee $13.99. Order today.', path: '/gifts' });
+  useSeo({ title: 'Gift & Flower Delivery Mississauga | OSIPP Delivery', description: 'Send flowers, gift baskets and special-occasion gifts across Mississauga, Oakville and Milton. Simple request form, delivery fee $13.99. Order today.', path: '/gifts', jsonLd: graph(faqLd(GIFT_FAQS)) });
   const { user } = useAuth();
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
@@ -39,8 +45,19 @@ export default function Gifts() {
     <div className="section">
       <div className="container" style={{ maxWidth: 640 }}>
         <div className="section-header" style={{ textAlign: 'center' }}>
-          <h1 className="section-title">Gift and Flower Delivery in Mississauga</h1>
-          <div className="section-sub">Add a special touch to any delivery.</div>
+          <h1 className="section-title">Gift and Flower Delivery in Mississauga, Oakville and Milton</h1>
+        </div>
+        <div className="lp" style={{ marginBottom: 24 }}>
+          <p className="lp-intro">Send flowers, gift baskets, cards and special-occasion gifts across Mississauga, Oakville and Milton. Tell us what you would like and where it should go, and we arrange delivery.</p>
+          <p className="lp-intro">Ideal for birthdays, anniversaries, new babies and holidays. The delivery fee is $13.99; the gift itself is arranged and paid separately when we confirm the details.</p>
+          <section className="lp-section" style={{ marginTop: 20 }}>
+            <h2>How it works</h2>
+            <ol>
+              <li>Fill in the request form.</li>
+              <li>We confirm the gift, date and cost with you.</li>
+              <li>We deliver on your chosen date.</li>
+            </ol>
+          </section>
         </div>
         <div className="adm-table-wrap" style={{ padding: 24 }}>
           <div className="form-group">
@@ -65,6 +82,12 @@ export default function Gifts() {
           </div>
           <div style={{ fontSize: 11.5, color: 'var(--gray)', marginBottom: 14 }}>The cost of the gift item itself is arranged and paid separately when we confirm the details with you.</div>
           <button className="btn-primary" style={{ width: '100%', justifyContent: 'center' }} onClick={submit} disabled={loading}>{loading ? 'Redirecting...' : `Pay $${GIFT_FEE.toFixed(2)} & Request Gift`} <ArrowIcon /></button>
+        </div>
+        <div className="lp">
+          <section className="lp-section">
+            <h2>Frequently asked questions</h2>
+            {GIFT_FAQS.map(f => <div key={f.q} className="lp-faq"><h3>{f.q}</h3><p>{f.a}</p></div>)}
+          </section>
         </div>
       </div>
     </div>

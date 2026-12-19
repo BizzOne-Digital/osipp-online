@@ -19,6 +19,7 @@ export default function Blog() {
       <div className="container" style={{ maxWidth: 1000 }}>
         <div className="section-header" style={{ textAlign: 'left', marginBottom: 24 }}>
           <h1 className="section-title">OSIPP Guides and Tips</h1>
+          <div className="section-sub" style={{ textAlign: 'left' }}>Practical guides on drinks, party planning and gifting from the local delivery team at OSIPP, serving Mississauga, Oakville and Milton.</div>
         </div>
         {loading ? <div style={{ textAlign: 'center', padding: 60 }}><div className="spinner" /></div> : posts.length === 0 ? (
           <div style={{ textAlign: 'center', padding: 60, color: 'var(--gray)' }}>No posts yet. Check back soon.</div>
@@ -36,6 +37,10 @@ export default function Blog() {
             ))}
           </div>
         )}
+        <div className="lp-links" style={{ marginTop: 32 }}>
+          <Link to="/grocery">Grocery delivery for seniors →</Link>
+          <Link to="/delivery-areas">Our delivery areas →</Link>
+        </div>
       </div>
     </div>
   );

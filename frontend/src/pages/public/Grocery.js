@@ -3,11 +3,19 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 import { ArrowIcon } from '../../components/Icons';
-import { useSeo } from '../../components/Seo';
+import { useSeo, graph, faqLd } from '../../components/Seo';
 import { trackEvent } from '../../components/Seo';
 import Photo from '../../components/Photo';
 
 const API = process.env.REACT_APP_API_URL || '/api';
+
+// Week 3 SEO: visible FAQs + matching FAQPage schema (word for word).
+// Pending SEO-team copy: "Can you pick up my pharmacy order?" and "Who pays for the groceries?".
+const GROCERY_FAQS = [
+  { q: 'Do you offer grocery delivery for seniors in Mississauga, Oakville and Milton?', a: 'Yes. We offer one-time pickups and monthly plans for seniors and residents across all three cities.' },
+  { q: 'How do I book a grocery pickup?', a: 'Call or text 905-462-2160, message us on WhatsApp, or use the Book Delivery button on this page.' },
+  { q: 'What are your delivery hours?', a: 'Monday to Thursday 9:30 AM to 8:30 PM, Friday and Saturday 9:30 AM to 9:30 PM, Sunday 9:30 AM to 7:30 PM.' },
+];
 const GROCERY_PICKUP_FEE = 19.99;
 
 const SENIORS_PLANS = [
@@ -25,7 +33,7 @@ const card = (active) => ({
 });
 
 export default function Grocery() {
-  useSeo({ title: 'Grocery Delivery for Seniors Mississauga | OSIPP', description: 'Grocery and pharmacy pickup and delivery for seniors in Mississauga, Oakville and Milton. One-time or monthly plans, friendly drivers. Book by phone.', path: '/grocery' });
+  useSeo({ title: 'Grocery Delivery for Seniors Mississauga | OSIPP', description: 'Grocery and pharmacy pickup and delivery for seniors in Mississauga, Oakville and Milton. One-time or monthly plans, friendly drivers. Book by phone.', path: '/grocery', jsonLd: graph(faqLd(GROCERY_FAQS)) });
   const { user } = useAuth();
   // step: type -> plan(seniors only) -> billing(seniors monthly) -> form(one-time) -> success
   const [step, setStep] = useState('type');
@@ -87,7 +95,7 @@ export default function Grocery() {
         {step === 'type' ? (
           <div className="gro-hero">
             <div>
-              <h1 className="section-title" style={{ textAlign: 'left' }}>Grocery and Pharmacy Pickup for Seniors &amp; Residents</h1>
+              <h1 className="section-title" style={{ textAlign: 'left' }}>Grocery Delivery and Pharmacy Pickup for Seniors in Mississauga, Oakville and Milton</h1>
               <div className="section-sub" style={{ textAlign: 'left' }}>Fresh groceries and everyday essentials, delivered to your home, apartment or residence across Mississauga, Oakville &amp; Milton.</div>
               <div className="gro-steps"><span>1. Send your list</span><span>2. We shop &amp; pick up</span><span>3. Delivered to your door</span></div>
               <a href="tel:+19054622160" className="btn-outline" style={{ marginTop: 18, textDecoration: 'none' }}>Call or text 905-462-2160</a>
@@ -96,7 +104,7 @@ export default function Grocery() {
           </div>
         ) : (
           <div className="section-header" style={{ textAlign: 'center' }}>
-            <h1 className="section-title">Grocery and Pharmacy Pickup for Seniors &amp; Residents</h1>
+            <h1 className="section-title">Grocery Delivery and Pharmacy Pickup for Seniors in Mississauga, Oakville and Milton</h1>
             <div className="section-sub">We shop, pick up and deliver to your door across Mississauga, Oakville &amp; Milton.</div>
           </div>
         )}
@@ -135,6 +143,30 @@ export default function Grocery() {
             <Photo name="fresh-veggies.jpg" fallback="/images/grocery.png" alt="Fresh vegetables ready for grocery delivery" />
             <Photo name="driver-grocery-bags.jpg" fallback="/images/convenience.png" alt="Delivery driver holding grocery bags" />
             <Photo name="flowers.jpg" fallback="/images/gift.png" alt="Fresh flower bouquet for delivery" />
+          </div>
+
+          <div className="lp" style={{ maxWidth: 820, margin: '8px auto 0' }}>
+            <section className="lp-section">
+              <h2>Grocery delivery for seniors</h2>
+              <p>Carrying groceries is hard for many seniors and busy families. OSIPP Delivery offers one-time pickups and monthly plans so the weekly shop arrives at your door.</p>
+              <p>Our drivers are local, polite and patient, and we call ahead so someone is home to receive the order.</p>
+              <button type="button" className="btn-primary" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Book Delivery <ArrowIcon /></button>
+            </section>
+            <section className="lp-section">
+              <h2>One-time or monthly plan</h2>
+              <p>Need one delivery this week? Book a single pickup.</p>
+              <p>Want the same help every week or month? Ask about a monthly plan.</p>
+              <button type="button" className="btn-primary" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Book Delivery <ArrowIcon /></button>
+            </section>
+            <section className="lp-section">
+              <h2>Areas we serve</h2>
+              <p>Mississauga, Oakville and Milton. See our <Link to="/delivery-areas">delivery areas page</Link>.</p>
+              <button type="button" className="btn-primary" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Book Delivery <ArrowIcon /></button>
+            </section>
+            <section className="lp-section">
+              <h2>Frequently asked questions</h2>
+              {GROCERY_FAQS.map(f => <div key={f.q} className="lp-faq"><h3>{f.q}</h3><p>{f.a}</p></div>)}
+            </section>
           </div>
           </>
         )}

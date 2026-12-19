@@ -3,118 +3,22 @@
   "buildCommand": "npm run build",
   "outputDirectory": "build",
   "framework": null,
-  "rewrites": [
+  "routes": [
     {
-      "source": "/",
-      "destination": "/index.html"
+      "handle": "filesystem"
     },
     {
-      "source": "/products",
-      "destination": "/index.html"
+      "src": "^/$",
+      "dest": "/index.html"
     },
     {
-      "source": "/product/:id",
-      "destination": "/index.html"
+      "src": "^(?:/products|/product/[^/]+|/grocery|/grocery\\-terms|/blog|/blog/[^/]+|/learn/[^/]+|/gifts|/contact|/about|/tracking|/order\\-success|/login|/register|/account|/wishlist|/bars\\-restaurants|/faq|/delivery\\-areas|/alcohol\\-delivery\\-mississauga|/alcohol\\-delivery\\-oakville|/alcohol\\-delivery\\-milton|/beer\\-delivery|/wine\\-delivery|/liquor\\-delivery|/admin|/admin/.*)/?$",
+      "dest": "/index.html"
     },
     {
-      "source": "/grocery",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/grocery-terms",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/blog",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/blog/:slug",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/learn/:slug",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/gifts",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/contact",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/about",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/tracking",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/order-success",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/login",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/register",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/account",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/wishlist",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/bars-restaurants",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/faq",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/delivery-areas",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/alcohol-delivery-mississauga",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/alcohol-delivery-oakville",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/alcohol-delivery-milton",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/beer-delivery",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/wine-delivery",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/liquor-delivery",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/admin",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/admin/:path*",
-      "destination": "/index.html"
+      "src": "/(.*)",
+      "status": 404,
+      "dest": "/404.html"
     }
   ]
 }

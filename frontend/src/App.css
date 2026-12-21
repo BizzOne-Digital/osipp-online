@@ -551,3 +551,4 @@ textarea.form-input{resize:vertical}
 .cat-card.bars{background:#F6EEDD;border-color:#D9BE8C}.cat-card:hover.bars{border-color:var(--gold-dk)}
 @media(min-width:1025px){.cat-grid.cat-grid-5{grid-template-columns:repeat(5,1fr)}}
 @media(max-width:1024px){.cat-grid.cat-grid-5 .cat-card.bars{grid-column:1/-1}}
+.hero-city-link{color:var(--gold-dk);font-weight:700;text-decoration:underline}

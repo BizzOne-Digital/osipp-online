@@ -114,6 +114,9 @@ export default function Home() {
             <h1 className="hero-title">
               Fast Alcohol Delivery in <span className="gold">Mississauga, Oakville and Milton</span>
             </h1>
+            <p className="hero-subtitle" style={{ marginBottom: 8 }}>
+              Alcohol delivery near you in <Link to="/alcohol-delivery-mississauga" className="hero-city-link">Mississauga</Link>, <Link to="/alcohol-delivery-oakville" className="hero-city-link">Oakville</Link> and <Link to="/alcohol-delivery-milton" className="hero-city-link">Milton</Link>.
+            </p>
             <p className="hero-subtitle">
               Beer, wine, spirits & convenience store products delivered to your door in about 1 hour. 19+ ID required at delivery.
             </p>
@@ -328,6 +331,11 @@ export default function Home() {
               <Link to="/grocery" className="lp-card"><strong>Senior grocery</strong><span>Grocery and pharmacy pickup</span></Link>
               <Link to="/gifts" className="lp-card"><strong>Gift delivery</strong><span>Flowers and gift baskets</span></Link>
             </div>
+          </section>
+          <section className="lp-section">
+            <h2>Fast alcohol delivery</h2>
+            <p>Most orders arrive in about 1 hour across Mississauga, Oakville and Milton, depending on your address and the time of day. Delivery starts at $4.99, and 19+ ID is checked at the door.</p>
+            <Link to="/products" className="btn-primary">Order Now</Link>
           </section>
           <section className="lp-section">
             <h2>Areas we serve</h2>

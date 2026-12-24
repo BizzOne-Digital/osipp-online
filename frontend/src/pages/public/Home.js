@@ -58,7 +58,7 @@ const HOME_FAQS = [
 ];
 
 export default function Home() {
-  useSeo({ title: 'Alcohol Delivery Mississauga, Oakville & Milton | OSIPP', description: 'Beer, wine, spirits and convenience delivered in about 1 hour across Mississauga, Oakville and Milton. From $4.99. 19+ ID required. Order online now.', path: '/', jsonLd: graph(faqLd(HOME_FAQS)) });
+  useSeo({ title: 'Alcohol Delivery Mississauga, Oakville & Milton | OSIPP', description: 'Order beer, wine and spirits with OSIPP Delivery in Mississauga, Oakville and Milton. Delivery to your door for everyday orders, parties and events. 19+ ID required.', path: '/', jsonLd: graph(faqLd(HOME_FAQS)) });
   const navigate = useNavigate();
   const [featured, setFeatured] = useState([]);
   const [trending, setTrending] = useState([]);
@@ -112,7 +112,7 @@ export default function Home() {
               Delivering in Mississauga, Oakville &amp; Milton
             </div>
             <h1 className="hero-title">
-              Fast Alcohol Delivery in <span className="gold">Mississauga, Oakville and Milton</span>
+              Beer, Wine &amp; Liquor Delivery in <span className="gold">Mississauga</span>
             </h1>
             <p className="hero-subtitle" style={{ marginBottom: 8 }}>
               Alcohol delivery near you in <Link to="/alcohol-delivery-mississauga" className="hero-city-link">Mississauga</Link>, <Link to="/alcohol-delivery-oakville" className="hero-city-link">Oakville</Link> and <Link to="/alcohol-delivery-milton" className="hero-city-link">Milton</Link>.
@@ -237,6 +237,7 @@ export default function Home() {
           <div style={{ textAlign: 'center', marginBottom: 40 }}>
             <div className="section-title">Shop by Category</div>
             <div className="section-sub">Beer Store, Liquor Store & Convenience Store</div>
+            <div className="section-sub" style={{ fontSize: 13, marginTop: 6 }}>OSIPP is an independent pickup and delivery service and is not part of LCBO or The Beer Store.</div>
           </div>
           <div className="cat-grid">
             {cats.map(c => (
@@ -333,8 +334,9 @@ export default function Home() {
             </div>
           </section>
           <section className="lp-section">
-            <h2>Fast alcohol delivery</h2>
-            <p>Most orders arrive in about 1 hour across Mississauga, Oakville and Milton, depending on your address and the time of day. Delivery starts at $4.99, and 19+ ID is checked at the door.</p>
+            <h2>How fast is delivery?</h2>
+            <p>We offer same day alcohol delivery in Mississauga, Oakville and Milton, with fast alcohol delivery in Mississauga and alcohol delivered to your door. Most orders arrive in about 1 hour.</p>
+            <p>The 1 hour time applies when you order during our delivery hours, your address is in our delivery area and the items are in stock at local stores. Large orders, bad weather and busy times can take longer, and we will tell you if your order will be late. Delivery starts at $4.99, and 19+ ID is checked at the door.</p>
             <Link to="/products" className="btn-primary">Order Now</Link>
           </section>
           <section className="lp-section">

@@ -12,7 +12,11 @@
       "dest": "/index.html"
     },
     {
-      "src": "^(?:/products|/product/[^/]+|/grocery|/grocery\\-terms|/blog|/blog/[^/]+|/learn/[^/]+|/gifts|/contact|/about|/tracking|/order\\-success|/login|/register|/account|/wishlist|/bars\\-restaurants|/faq|/delivery\\-areas|/alcohol\\-delivery\\-mississauga|/alcohol\\-delivery\\-oakville|/alcohol\\-delivery\\-milton|/beer\\-delivery|/wine\\-delivery|/liquor\\-delivery|/admin|/admin/.*)/?$",
+      "src": "^/(alcohol\\-delivery\\-mississauga|alcohol\\-delivery\\-oakville|alcohol\\-delivery\\-milton|beer\\-delivery|wine\\-delivery|liquor\\-delivery|faq|delivery\\-areas|parties\\-events|products|grocery|gifts|bars\\-restaurants|about|contact|blog)/?$",
+      "dest": "/$1/index.html"
+    },
+    {
+      "src": "^(?:/products|/product/[^/]+|/grocery|/grocery\\-terms|/blog|/blog/[^/]+|/learn/[^/]+|/gifts|/contact|/about|/tracking|/order\\-success|/login|/register|/account|/wishlist|/bars\\-restaurants|/parties\\-events|/faq|/delivery\\-areas|/alcohol\\-delivery\\-mississauga|/alcohol\\-delivery\\-oakville|/alcohol\\-delivery\\-milton|/beer\\-delivery|/wine\\-delivery|/liquor\\-delivery|/admin|/admin/.*)/?$",
       "dest": "/index.html"
     },
     {

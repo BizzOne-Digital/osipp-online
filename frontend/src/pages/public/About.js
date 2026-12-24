@@ -43,6 +43,7 @@ export default function About() {
                   <div><div style={{ fontWeight: 700, marginBottom: 4 }}>{t}</div><div style={{ fontSize: 13, color: 'var(--gray)' }}>{d}</div></div>
                 </div>
               ))}
+              <p style={{ fontSize: 13, color: 'var(--gray)', marginTop: 8 }}>OSIPP is an independent pickup and delivery service and is not part of LCBO or The Beer Store.</p>
             </div>
             <div className="about-cta-box">
               <div style={{ fontFamily: 'var(--font-d)', fontSize: 20, fontWeight: 800, color: 'white', marginBottom: 8 }}>Ready to Order?</div>

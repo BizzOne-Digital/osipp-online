@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 import { ArrowIcon } from '../../components/Icons';
@@ -84,6 +85,14 @@ export default function Gifts() {
           <button className="btn-primary" style={{ width: '100%', justifyContent: 'center' }} onClick={submit} disabled={loading}>{loading ? 'Redirecting...' : `Pay $${GIFT_FEE.toFixed(2)} & Request Gift`} <ArrowIcon /></button>
         </div>
         <div className="lp">
+          <section className="lp-section">
+            <h2>Wine gift delivery in Mississauga</h2>
+            <p>Want to send a bottle instead of flowers? Choose a wine, champagne or spirit in our shop and enter the recipient's address at checkout. We deliver wine gifts across Mississauga, Oakville and Milton.</p>
+            <h3>Corporate wine and alcohol gifts</h3>
+            <p>For corporate wine delivery in the GTA and corporate alcohol gift delivery for clients or staff, call, text or WhatsApp 905-462-2160 with your list, addresses and dates, and we will confirm the price and delivery plan.</p>
+            <p><strong>19+ ID required.</strong> The person receiving an alcohol gift must be 19 or older and show valid government photo ID. We do not leave alcohol at the door.</p>
+            <Link to="/products?cat=Wine" className="btn-primary">Shop wine gifts</Link>
+          </section>
           <section className="lp-section">
             <h2>Frequently asked questions</h2>
             {GIFT_FAQS.map(f => <div key={f.q} className="lp-faq"><h3>{f.q}</h3><p>{f.a}</p></div>)}

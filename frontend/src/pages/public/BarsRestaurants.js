@@ -187,7 +187,7 @@ export default function BarsRestaurants() {
 
   useSeo({
     title: 'Bar & Restaurant Alcohol Pickup and Delivery | OSIPP',
-    description: 'Order pickup and shopping service for bars and restaurants in Mississauga, Oakville, Milton, Etobicoke and Brampton. Simple pricing by case count. Text or WhatsApp.',
+    description: 'Restaurant and bar alcohol delivery in the GTA: LCBO order pickup and delivery, or we shop for you. Simple pricing by case count. Text or WhatsApp us.',
     path: '/bars-restaurants',
     jsonLd: graph(
       { '@type': 'Service', name: 'Order pickup and delivery for bars and restaurants', serviceType: 'Commercial delivery',
@@ -235,6 +235,19 @@ export default function BarsRestaurants() {
           </div>
           <a href={`tel:+${PHONE}`} className="b2b-call">or call {PHONE_DISPLAY}</a>
         </div>
+
+        <h2 className="b2b-h2">Restaurant alcohol delivery in the GTA</h2>
+        <p className="b2b-lead">OSIPP offers bar and restaurant alcohol delivery across {B2B_CITIES}. Our LCBO order pickup and delivery service collects the order you have already paid for and brings it to your restaurant. Our restaurant liquor pickup service can also shop from your list for you.</p>
+        <h3 className="b2b-h3">How restaurants and bars can order</h3>
+        <ol className="b2b-lead" style={{ paddingLeft: 20 }}>
+          <li>Text, WhatsApp or call us with your restaurant name, address and order details.</li>
+          <li>Tell us if your order is prepaid for pickup, or send your shopping list.</li>
+          <li>We confirm the price and time, then deliver to your door.</li>
+        </ol>
+        <div className="b2b-btns">
+          <a href={waStart} target="_blank" rel="noopener noreferrer" className="b2b-btn b2b-btn-green">Contact Us</a>
+        </div>
+        <p className="b2b-small">OSIPP is an independent pickup and delivery service and is not part of LCBO or The Beer Store.</p>
 
         <hr className="b2b-hr" />
         <div className="b2b-eyebrow">Pickup &amp; Shopping</div>

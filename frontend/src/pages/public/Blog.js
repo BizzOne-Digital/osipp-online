@@ -6,7 +6,7 @@ import { useSeo } from '../../components/Seo';
 const API = process.env.REACT_APP_API_URL || '/api';
 
 export default function Blog() {
-  useSeo({ title: 'Drinks, Party & Gifting Guides | OSIPP Delivery Blog', description: 'Beer, whisky and wine guides, party checklists and gifting ideas from OSIPP, a local delivery service in Mississauga, Oakville and Milton.', path: '/blog' });
+  useSeo({ title: 'Drinks, Party & Gifting Guides | OSIPP Delivery Blog', description: 'Beer, whisky and wine guides, party checklists and gifting ideas from OSIPP, a local delivery service serving Mississauga, Oakville and Milton.', path: '/blog' });
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
 
